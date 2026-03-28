@@ -1,0 +1,135 @@
+@if (submitted()) {
+  <div class="contact-success">
+    <div class="success-icon">📡</div>
+    <div class="success-title">Message Transmitted</div>
+    <p class="success-sub">// Signal received. A Jawa will review your transmission within 3–5 galactic business days — or possibly never. You'll know when you know.</p>
+    <p class="success-ref">Transmission reference: JCC-{{ (contactForm.get('name')?.value || 'UNKNOWN').toUpperCase().replace(' ', '-') }}-{{ (contactForm.get('subject')?.value || '???').slice(0, 3).toUpperCase() }}</p>
+  </div>
+} @else {
+  <div class="contact-layout">
+
+    <!-- LEFT: Contact info -->
+    <div class="contact-left">
+      <h1 class="contact-title">Get In Touch</h1>
+      <p class="contact-intro">
+        We <em>welcome</em> your questions, complaints, and credits. Response times vary depending on
+        Sandcrawler schedules, sandstorm frequency, and whether anyone is currently being chased by Tusken Raiders.
+      </p>
+
+      <div class="contact-info-block">
+        <div class="contact-info-item">
+          <span class="contact-info-icon">📍</span>
+          <div>
+            <div class="contact-info-label">Headquarters</div>
+            <div class="contact-info-value">Unit 7, Dune Sea Industrial Estate<br>Mos Eisley, Tatooine, Outer Rim</div>
+            <div class="contact-info-note">* Enter at own risk. Avoid alley behind the Cantina.</div>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <span class="contact-info-icon">📡</span>
+          <div>
+            <div class="contact-info-label">Holonet Frequency</div>
+            <div class="contact-info-value">utini&#64;jawa-computers.rim</div>
+            <div class="contact-info-note">* Encrypted. Not because we're hiding anything. Just habit.</div>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <span class="contact-info-icon">🕐</span>
+          <div>
+            <div class="contact-info-label">Operating Hours</div>
+            <div class="contact-info-value">Mon–Sat: Sunrise to First Sunset<br>Sun: Closed (Sandcrawler maintenance)</div>
+            <div class="contact-info-note">* Tatooine has two suns. We stop at the first one. We're not animals.</div>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <span class="contact-info-icon">🚨</span>
+          <div>
+            <div class="contact-info-label">Emergency Support</div>
+            <div class="contact-info-value">Shout "UTINI!" loudly near Mos Eisley spaceport</div>
+            <div class="contact-info-note">* Results not guaranteed. We scatter when shouted at. Instinct.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="warning-box">
+        <div class="warning-box-title">⚠ Legal Notice</div>
+        <p>JCC expressly denies all knowledge of any Imperial property that may or may not have passed through
+        our facility. Any resemblance between our products and items listed on Galactic Missing Property
+        notices is purely coincidental and frankly offensive to suggest.</p>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="contact-right">
+      <div class="form-title">Send Us a Message</div>
+
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="name">Your Name</label>
+          <input id="name" type="text" class="form-input" [class.invalid]="isInvalid('name')"
+            formControlName="name" placeholder="e.g. Han Solo (aliases accepted)">
+          @if (isInvalid('name')) {
+            <span class="form-error">Name required (minimum 2 characters)</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Your Email / Holonet Address</label>
+          <input id="email" type="email" class="form-input" [class.invalid]="isInvalid('email')"
+            formControlName="email" placeholder="e.g. not-a-spy@tatooine.com">
+          @if (isInvalid('email')) {
+            <span class="form-error">Valid holonet address required</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="subject">Subject / Nature of Inquiry</label>
+          <select id="subject" class="form-select" [class.invalid]="isInvalid('subject')"
+            formControlName="subject">
+            <option value="">— Select a reason for contact —</option>
+            <option value="pre-sale">Pre-sale question (I have credits)</option>
+            <option value="order-status">Order status (where's my stuff)</option>
+            <option value="tech-support">Technical support (it exploded)</option>
+            <option value="return">Return / refund (lol, sure)</option>
+            <option value="report-scam">Report a scam (we'll look into it)</option>
+            <option value="praise">Praise &amp; Compliments (Utini!)</option>
+            <option value="other">Other</option>
+          </select>
+          @if (isInvalid('subject')) {
+            <span class="form-error">Please select a subject</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="orderRef">Order Reference <small>(if applicable)</small></label>
+          <input id="orderRef" type="text" class="form-input"
+            formControlName="orderRef" placeholder="JCC-XXXXX or 'I lost it'">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">Message</label>
+          <textarea id="message" class="form-input" [class.invalid]="isInvalid('message')"
+            formControlName="message"
+            placeholder="Describe your issue. Be specific. We can't read minds (yet — R&D is working on it)."></textarea>
+          @if (isInvalid('message')) {
+            <span class="form-error">Message required (minimum 10 characters)</span>
+          }
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%">Transmit Message</button>
+
+        <p class="form-disclaimer">
+          By submitting this form you agree that JCC may share your details with trusted partners
+          (Jabba the Hutt, various bounty hunters, the Mos Eisley spaceport cantina newsletter).
+          Responses within 3–5 galactic business days, or possibly never.
+        </p>
+
+      </form>
+    </div>
+
+  </div>
+}

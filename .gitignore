@@ -1,0 +1,42 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Angular build output
+dist/
+tmp/
+out-tsc/
+.angular/cache/
+
+# IDE and editor files
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+.history/
+*.sublime-workspace
+*.launch
+.project
+.classpath
+.c9/
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and coverage
+coverage/
+*.log
+connect.lock
+libpeerconnection.log
+testem.log
+
+# Misc
+.sass-cache/
+typings/
+__screenshots__/

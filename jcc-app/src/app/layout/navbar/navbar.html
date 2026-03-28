@@ -1,0 +1,70 @@
+<nav class="toolbar">
+  <a class="logo-area" routerLink="/">
+    <div class="logo-icon">
+      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="22" cy="28" rx="16" ry="12" fill="#1a1208" stroke="#ff9500" stroke-width="1.5"/>
+        <path d="M8 28 Q6 18 22 10 Q38 18 36 28" fill="#ff9500" opacity="0.15" stroke="#ff9500" stroke-width="1"/>
+        <circle cx="17" cy="25" r="3" fill="#ff9500" opacity="0.9"/>
+        <circle cx="27" cy="25" r="3" fill="#ff9500" opacity="0.9"/>
+        <circle cx="17" cy="25" r="1.5" fill="#ffcc00"/>
+        <circle cx="27" cy="25" r="1.5" fill="#ffcc00"/>
+        <line x1="8" y1="36" x2="36" y2="36" stroke="#ff9500" stroke-width="0.5" opacity="0.4"/>
+        <line x1="12" y1="36" x2="12" y2="40" stroke="#ff9500" stroke-width="0.5" opacity="0.4"/>
+        <line x1="22" y1="36" x2="22" y2="40" stroke="#ff9500" stroke-width="0.5" opacity="0.4"/>
+        <line x1="32" y1="36" x2="32" y2="40" stroke="#ff9500" stroke-width="0.5" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-title">JCC</span>
+      <span class="logo-sub">Jawa Computer Company · Est. 0 BBY</span>
+    </div>
+  </a>
+
+  <div class="nav-links">
+    <a class="nav-btn" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+
+    <div class="nav-dropdown" [class.open]="isDropdownOpen()"
+         (mouseenter)="openDropdown()" (mouseleave)="closeDropdown()">
+      <a class="nav-btn nav-btn--dropdown" routerLink="/catalog" routerLinkActive="active">
+        Catalog <span class="dropdown-caret">▾</span>
+      </a>
+      <div class="nav-dropdown-menu">
+        <a class="dropdown-item" routerLink="/catalog" [queryParams]="{category: 'all'}" (click)="closeDropdown()">
+          <span class="dropdown-item-icon">🗂️</span>
+          <span class="dropdown-item-text">All Products <span class="dropdown-count">9</span></span>
+        </a>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item" routerLink="/catalog" [queryParams]="{category: 'laptops'}" (click)="closeDropdown()">
+          <span class="dropdown-item-icon">💻</span>
+          <span class="dropdown-item-text">Laptops <span class="dropdown-count">3</span></span>
+        </a>
+        <a class="dropdown-item" routerLink="/catalog" [queryParams]="{category: 'desktops'}" (click)="closeDropdown()">
+          <span class="dropdown-item-icon">🖥️</span>
+          <span class="dropdown-item-text">Desktops <span class="dropdown-count">1</span></span>
+        </a>
+        <a class="dropdown-item" routerLink="/catalog" [queryParams]="{category: 'workstations'}" (click)="closeDropdown()">
+          <span class="dropdown-item-icon">🔬</span>
+          <span class="dropdown-item-text">Workstations <span class="dropdown-count">2</span></span>
+        </a>
+        <a class="dropdown-item" routerLink="/catalog" [queryParams]="{category: 'parts'}" (click)="closeDropdown()">
+          <span class="dropdown-item-icon">🔧</span>
+          <span class="dropdown-item-text">Parts &amp; Components <span class="dropdown-count">3</span></span>
+        </a>
+        <a class="dropdown-item" routerLink="/catalog" [queryParams]="{category: 'bundles'}" (click)="closeDropdown()">
+          <span class="dropdown-item-icon">📦</span>
+          <span class="dropdown-item-text">Bundles <span class="dropdown-count">1</span></span>
+        </a>
+      </div>
+    </div>
+
+    <a class="nav-btn" routerLink="/contact" routerLinkActive="active">Contact</a>
+    <a class="nav-btn" routerLink="/testimonials" routerLinkActive="active">Testimonials</a>
+
+    <a class="cart-btn" routerLink="/cart">
+      🛒 Cart
+      @if (cartService.itemCount() > 0) {
+        <span class="cart-badge">{{ cartService.itemCount() }}</span>
+      }
+    </a>
+  </div>
+</nav>

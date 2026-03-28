@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="towerFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#2a2010"/>
+      <stop offset="100%" stop-color="#1a1208"/>
+    </linearGradient>
+    <linearGradient id="towerSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#1a1208"/>
+      <stop offset="100%" stop-color="#0d0a05"/>
+    </linearGradient>
+    <linearGradient id="towerTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#221a0a"/>
+      <stop offset="100%" stop-color="#1a1208"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ── CHUNKY TOWER ── -->
+  <!-- Top face -->
+  <polygon points="18,16  88,16  96,24  26,24" fill="url(#towerTop)" stroke="#4a3a1a" stroke-width="0.8"/>
+  <!-- Right side face -->
+  <polygon points="88,16  96,24  96,104  88,96" fill="url(#towerSide)"/>
+  <!-- Bottom edge -->
+  <polygon points="18,96  88,96  96,104  26,104" fill="#0d0a05" stroke="#4a3a1a" stroke-width="0.5"/>
+  <!-- Front face (wide, industrial) -->
+  <polygon points="18,16  88,16  88,96  18,96" fill="url(#towerFace)" stroke="#4a3a1a" stroke-width="1.2"/>
+  <!-- Top highlight -->
+  <line x1="18" y1="16" x2="88" y2="16" stroke="#c8a96e" stroke-width="0.6" opacity="0.25"/>
+
+  <!-- Large mesh vent panel (top half) -->
+  <rect x="24" y="22" width="58" height="28" rx="1" fill="#0d0a05" stroke="#4a3a1a" stroke-width="0.7"/>
+  <line x1="26" y1="26" x2="80" y2="26" stroke="#4a3a1a" stroke-width="1"/>
+  <line x1="26" y1="30" x2="80" y2="30" stroke="#4a3a1a" stroke-width="1"/>
+  <line x1="26" y1="34" x2="80" y2="34" stroke="#4a3a1a" stroke-width="1"/>
+  <line x1="26" y1="38" x2="80" y2="38" stroke="#4a3a1a" stroke-width="1"/>
+  <line x1="26" y1="42" x2="80" y2="42" stroke="#4a3a1a" stroke-width="1"/>
+  <line x1="26" y1="46" x2="80" y2="46" stroke="#4a3a1a" stroke-width="1"/>
+
+  <!-- Heat shimmer dots above vents -->
+  <circle cx="35" cy="18" r="1" fill="#ff9500" opacity="0.15"/>
+  <circle cx="50" cy="17" r="1.2" fill="#ff9500" opacity="0.12"/>
+  <circle cx="65" cy="18" r="1" fill="#ff9500" opacity="0.15"/>
+
+  <!-- Power button (large, industrial) -->
+  <circle cx="35" cy="62" r="9" fill="#0d0a05" stroke="#4a3a1a" stroke-width="1"/>
+  <circle cx="35" cy="62" r="5" fill="#1a1208" stroke="#ff9500" stroke-width="0.8"/>
+  <!-- Overheat glow on power button -->
+  <circle cx="35" cy="62" r="3" fill="#ff9500" opacity="0.75"/>
+
+  <!-- Warning label -->
+  <rect x="50" y="56" width="30" height="14" rx="1" fill="#cc2200" opacity="0.18" stroke="#cc2200" stroke-width="0.7"/>
+  <line x1="53" y1="61" x2="77" y2="61" stroke="#cc2200" stroke-width="0.7" opacity="0.5"/>
+  <line x1="53" y1="65" x2="74" y2="65" stroke="#cc2200" stroke-width="0.7" opacity="0.4"/>
+
+  <!-- Drive bays (industrial sized) -->
+  <rect x="24" y="74" width="58" height="8" rx="1" fill="#0d0a05" stroke="#4a3a1a" stroke-width="0.7"/>
+  <rect x="26" y="76" width="36" height="4" rx="1" fill="#1a1208"/>
+  <rect x="24" y="84" width="58" height="8" rx="1" fill="#0d0a05" stroke="#4a3a1a" stroke-width="0.7"/>
+
+  <!-- Status LEDs (all orange = warning state) -->
+  <circle cx="28" cy="88" r="2" fill="#ff9500" opacity="0.9"/>
+  <circle cx="35" cy="88" r="2" fill="#ff9500" opacity="0.7"/>
+  <circle cx="42" cy="88" r="2" fill="#cc2200" opacity="0.8"/>
+  <circle cx="49" cy="88" r="2" fill="#cc2200" opacity="0.6"/>
+
+  <!-- Scorch mark on side -->
+  <ellipse cx="88" cy="70" rx="5" ry="10" fill="#330800" opacity="0.6"/>
+
+  <!-- Shadow -->
+  <ellipse cx="55" cy="108" rx="46" ry="4" fill="#070503" opacity="0.5"/>
+</svg>

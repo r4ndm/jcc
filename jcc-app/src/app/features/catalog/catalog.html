@@ -1,0 +1,25 @@
+<div class="catalog-header">
+  <div class="catalog-header-grid"></div>
+  <h1>Full Product Catalog</h1>
+  <p>Browse our extensive inventory of "gently pre-owned" and "lightly crash-landed" hardware. New stock added whenever the Sandcrawler returns.</p>
+</div>
+
+@if (isLoading()) {
+  <div class="catalog-loading">// Scanning Sandcrawler manifest...</div>
+} @else {
+  <div class="catalog-layout">
+    <app-catalog-sidebar
+      [categories]="categories()"
+      [selectedCategory]="selectedCategory()"
+      (categoryChange)="onCategoryChange($event)"
+      (filtersChange)="onFiltersChange($event)"
+    />
+    <app-catalog-grid
+      [products]="filteredProducts()"
+      [totalCount]="totalCount()"
+      [sortBy]="sortBy()"
+      (sortChange)="onSortChange($event)"
+      (addToCart)="onAddToCart($event)"
+    />
+  </div>
+}

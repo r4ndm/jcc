@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd D:/dev/prod/dev/claude-test/jcc-app && pnpm build 2>&1)",
+      "Bash(cd \"/d/dev/prod/dev/claude-test/jcc-app\" && pnpm build 2>&1)"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+<aside class="catalog-sidebar">
+
+  <div class="sidebar-section">
+    <div class="sidebar-title">Categories</div>
+    <div
+      class="sidebar-cat"
+      [class.active]="selectedCategory() === 'all'"
+      (click)="selectCategory('all')"
+    >
+      All Products
+      <span class="cat-count">{{ totalCount() }}</span>
+    </div>
+    @for (cat of categories(); track cat.id) {
+      <div
+        class="sidebar-cat"
+        [class.active]="selectedCategory() === cat.id"
+        (click)="selectCategory(cat.id)"
+      >
+        {{ cat.label }}
+        <span class="cat-count">{{ cat.count }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-title">Price Range</div>
+    @for (opt of priceOptions; track opt.id) {
+      <div class="filter-option" (click)="togglePrice(opt.id)">
+        <span class="fake-checkbox" [class.checked]="selectedPrices().includes(opt.id)"></span>
+        {{ opt.label }}
+      </div>
+    }
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-title">Condition</div>
+    @for (opt of conditionOptions; track opt.id) {
+      <div class="filter-option" (click)="toggleCondition(opt.id)">
+        <span class="fake-checkbox" [class.checked]="selectedConditions().includes(opt.id)"></span>
+        {{ opt.label }}
+      </div>
+    }
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-title">Origin</div>
+    @for (opt of originOptions; track opt.id) {
+      <div class="filter-option" (click)="toggleOrigin(opt.id)">
+        <span class="fake-checkbox" [class.checked]="selectedOrigins().includes(opt.id)"></span>
+        {{ opt.label }}
+      </div>
+    }
+  </div>
+
+</aside>

@@ -1,0 +1,92 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-jawa">👾</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Mos Eisley's Finest Tech Emporium</div>
+    <h1 class="hero-title">Computers You Can <span>Almost</span> Trust™</h1>
+    <p class="hero-subtitle">Premium hardware. Competitive prices. Minimal blast damage.</p>
+    <p class="hero-desc">
+      At JCC, we don't just sell computers — we redistribute pre-owned galactic technology
+      to deserving customers at prices that reflect the, uh, <em>unique acquisition costs</em> involved.
+      Every unit has been inspected by our certified technicians (Utini!).
+    </p>
+    <div class="hero-cta">
+      <a class="btn-primary" routerLink="/catalog">Browse Catalog</a>
+      <a class="btn-secondary" routerLink="/contact">Contact Us</a>
+    </div>
+    <p class="hero-disclaimer">* JCC accepts no liability for pre-installed Imperial tracking software, scorched motherboards, or units that previously belonged to someone who "no longer requires them." Warranties void in the Outer Rim.</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-number">94%</div>
+    <div class="stat-label">Customer Survival Rate</div>
+    <div class="stat-footnote">* after unboxing</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">12,000+</div>
+    <div class="stat-label">Units "Acquired"</div>
+    <div class="stat-footnote">* source: our own records, nobody else's</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">4.1★</div>
+    <div class="stat-label">Average Rating</div>
+    <div class="stat-footnote">* unverified, mostly by us</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">0</div>
+    <div class="stat-label">Known Arrests This Quarter</div>
+    <div class="stat-footnote">* Q3 data pending Hutt review</div>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-title">Featured Inventory</div>
+    <div class="section-sub">// freshly acquired stock — act fast before previous owners notice</div>
+  </div>
+  <div class="product-grid">
+    @for (product of featuredProducts(); track product.id) {
+      <app-product-card [product]="product" (addToCartClick)="addToCart($event)" />
+    }
+  </div>
+</section>
+
+<!-- TRUST BANNER -->
+<div class="trust-banner">
+  <div class="trust-item">
+    <span class="trust-icon">🔒</span>
+    <div class="trust-text">
+      <strong>Secure Checkout</strong>
+      <small>* Hutt-grade encryption. Don't ask about the backdoor.</small>
+    </div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">🚀</span>
+    <div class="trust-text">
+      <strong>Fast Shipping</strong>
+      <small>* Desert courier. May arrive via Ronto.</small>
+    </div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">🔧</span>
+    <div class="trust-text">
+      <strong>Technical Support</strong>
+      <small>* Mon–Sat, if we feel like answering.</small>
+    </div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">↩️</span>
+    <div class="trust-text">
+      <strong>30-Day Returns</strong>
+      <small>* Conditional. Subject to Jawa Council approval.</small>
+    </div>
+  </div>
+</div>
+
+<app-footer />

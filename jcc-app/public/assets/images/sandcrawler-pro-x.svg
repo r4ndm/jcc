@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <!-- Screen glow gradient -->
+    <radialGradient id="screenGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%"   stop-color="#ff9500" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ff9500" stop-opacity="0.04"/>
+    </radialGradient>
+    <!-- Lid top face gradient (light top-left, dark bottom-right) -->
+    <linearGradient id="lidFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#2a2010"/>
+      <stop offset="100%" stop-color="#1a1208"/>
+    </linearGradient>
+    <!-- Base top face gradient -->
+    <linearGradient id="baseFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#221a0a"/>
+      <stop offset="100%" stop-color="#1a1208"/>
+    </linearGradient>
+    <!-- Lid side (right edge, darker) -->
+    <linearGradient id="lidSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#1a1208"/>
+      <stop offset="100%" stop-color="#0d0a05"/>
+    </linearGradient>
+    <!-- Base front face -->
+    <linearGradient id="baseFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#221a0a"/>
+      <stop offset="100%" stop-color="#0d0a05"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ── LID (screen half) in slight perspective ── -->
+  <!-- Lid back face / right side sliver -->
+  <polygon points="91,14  97,18  97,72  91,68" fill="url(#lidSide)"/>
+  <!-- Lid bottom edge sliver -->
+  <polygon points="18,68  91,68  97,72  24,72" fill="#0d0a05"/>
+  <!-- Lid main face -->
+  <polygon points="18,14  91,14  91,68  18,68" fill="url(#lidFace)" stroke="#4a3a1a" stroke-width="1"/>
+  <!-- Top-left corner highlight -->
+  <line x1="18" y1="14" x2="91" y2="14" stroke="#c8a96e" stroke-width="0.6" opacity="0.25"/>
+  <line x1="18" y1="14" x2="18" y2="68" stroke="#c8a96e" stroke-width="0.4" opacity="0.15"/>
+
+  <!-- Screen bezel (inset) -->
+  <polygon points="23,18  87,18  87,64  23,64" fill="#070503" stroke="#4a3a1a" stroke-width="0.8"/>
+  <!-- Screen face (lit) -->
+  <polygon points="25,20  85,20  85,62  25,62" fill="#0d0a05"/>
+  <polygon points="25,20  85,20  85,62  25,62" fill="url(#screenGlow)"/>
+
+  <!-- Screen content: faint lines like a GUI -->
+  <!-- Title bar -->
+  <rect x="25" y="20" width="60" height="7" fill="#ff9500" opacity="0.12"/>
+  <line x1="27" y1="24" x2="60" y2="24" stroke="#ff9500" stroke-width="1" opacity="0.5"/>
+  <!-- Window controls dots -->
+  <circle cx="78" cy="24" r="1.2" fill="#ff9500" opacity="0.5"/>
+  <circle cx="74" cy="24" r="1.2" fill="#ff9500" opacity="0.35"/>
+  <circle cx="70" cy="24" r="1.2" fill="#ff9500" opacity="0.25"/>
+  <!-- Content lines -->
+  <line x1="28" y1="33" x2="82" y2="33" stroke="#ff9500" stroke-width="0.8" opacity="0.3"/>
+  <line x1="28" y1="38" x2="72" y2="38" stroke="#ff9500" stroke-width="0.8" opacity="0.2"/>
+  <line x1="28" y1="43" x2="76" y2="43" stroke="#ff9500" stroke-width="0.8" opacity="0.18"/>
+  <line x1="28" y1="48" x2="65" y2="48" stroke="#ff9500" stroke-width="0.8" opacity="0.15"/>
+  <line x1="28" y1="53" x2="70" y2="53" stroke="#ff9500" stroke-width="0.8" opacity="0.12"/>
+
+  <!-- ── HINGE ── -->
+  <polygon points="18,68  91,68  97,72  24,72" fill="#4a3a1a"/>
+  <line x1="18" y1="68" x2="91" y2="68" stroke="#c8a96e" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- ── BASE (keyboard half) ── -->
+  <!-- Base right side -->
+  <polygon points="91,72  97,72  100,90  94,90" fill="url(#lidSide)"/>
+  <!-- Base front face -->
+  <polygon points="23,90  94,90  100,90  29,96" fill="url(#baseFront)"/>
+  <!-- Base top face -->
+  <polygon points="18,72  91,72  94,90  23,90" fill="url(#baseFace)" stroke="#4a3a1a" stroke-width="0.8"/>
+
+  <!-- Keyboard area on base top -->
+  <polygon points="22,74  88,74  91,87  25,87" fill="#0d0a05" opacity="0.6"/>
+  <!-- Key rows (perspective-foreshortened) -->
+  <line x1="24" y1="77" x2="89" y2="77" stroke="#ff9500" stroke-width="0.7" opacity="0.22"/>
+  <line x1="24" y1="81" x2="90" y2="81" stroke="#ff9500" stroke-width="0.7" opacity="0.18"/>
+  <line x1="25" y1="85" x2="90" y2="85" stroke="#ff9500" stroke-width="0.7" opacity="0.14"/>
+  <!-- Trackpad -->
+  <polygon points="46,76  72,76  73,86  45,86" fill="#221a0a" stroke="#4a3a1a" stroke-width="0.7"/>
+
+  <!-- Base front lip -->
+  <polygon points="23,90  94,90  97,93  20,93" fill="#1a1208" stroke="#4a3a1a" stroke-width="0.5"/>
+
+  <!-- Status LED on front lip -->
+  <circle cx="58" cy="91.5" r="1.5" fill="#ff9500" opacity="0.85"/>
+
+  <!-- Cast shadow on ground -->
+  <ellipse cx="57" cy="99" rx="42" ry="4" fill="#070503" opacity="0.6"/>
+</svg>

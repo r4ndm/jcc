@@ -1,0 +1,337 @@
+{
+  "_meta": {
+    "source": "Jawa Computer Company (JCC) — Mos Eisley, Tatooine, Outer Rim",
+    "version": "1.0.0",
+    "lastUpdated": "0 BBY",
+    "currency": "Galactic Credits (cr)",
+    "disclaimer": "JCC accepts no liability for product provenance, serial number discrepancies, pre-installed tracking software, or previous ownership history. All acquisitions are totally legitimate.",
+    "totalItems": 9,
+    "categories": [
+      { "id": "laptops",      "label": "Laptops",             "count": 3 },
+      { "id": "desktops",     "label": "Desktops",            "count": 1 },
+      { "id": "workstations", "label": "Workstations",        "count": 2 },
+      { "id": "parts",        "label": "Parts & Components",  "count": 2 },
+      { "id": "bundles",      "label": "Bundles",             "count": 1 }
+    ]
+  },
+  "products": [
+    {
+      "id": "JCC-0001",
+      "name": "Sandcrawler Pro X",
+      "tagline": "Dune-tested, maybe-Empire-certified. Keyboard slightly sandy.",
+      "description": "The Sandcrawler Pro X is JCC's flagship laptop — field-hardened across the Dune Sea and tested under the twin suns of Tatooine. Features a full-sized keyboard (some keys may be ornamental due to sand ingress), a backlit display that dims in bright sunlight, and a battery that lasts between 4 and 11 hours depending on ambient temperature and Imperial surveillance load. Pre-loaded with Sandcrawler OS 3.7. Three unknown background processes are included at no extra charge.",
+      "category": "laptops",
+      "image": "images/sandcrawler-pro-x.svg",
+      "price": 1200,
+      "originalPrice": 1800,
+      "discount": 33,
+      "badge": "Hot Deal",
+      "badgeType": "hot",
+      "condition": "Good (for a desert)",
+      "origin": "Outer Rim Import",
+      "inStock": true,
+      "stockCount": 7,
+      "featured": true,
+      "specs": {
+        "processor": "Hyper-Core X7 (scavenged, origin unclear)",
+        "ram": "16GB (one stick loose)",
+        "storage": "512GB SSD (surface scorch marks: cosmetic)",
+        "display": "14-inch, 1920x1080, rated for two-sun glare",
+        "battery": "4–11 hours (conditions apply)",
+        "os": "Sandcrawler OS 3.7",
+        "warranty": "Void (Outer Rim)"
+      },
+      "warnings": [
+        "Pre-installed Imperial telemetry: active",
+        "3 unidentified background processes included",
+        "Keyboard grit is a design feature"
+      ],
+      "rating": 4.2,
+      "reviewCount": 38
+    },
+    {
+      "id": "JCC-0002",
+      "name": "R2-Series Desktop",
+      "tagline": "Rebel-grade internals. We asked no questions. You shouldn't either.",
+      "description": "The R2-Series Desktop arrived in our inventory under circumstances we prefer not to document. It beeps occasionally for no discernible reason, emits a sound not unlike a distressed astromech when under heavy load, and the memory has been wiped — twice, by us, and possibly once before we got it. Internal components are undeniably Rebel Alliance grade. The monitor displays a faint blue glow even when switched off. We consider this ambiance.",
+      "category": "desktops",
+      "image": "images/r2-series-desktop.svg",
+      "price": 2450,
+      "originalPrice": 3100,
+      "discount": 21,
+      "badge": "New Arrival",
+      "badgeType": "new",
+      "condition": "Like New (ish)",
+      "origin": "Don't Ask",
+      "inStock": true,
+      "stockCount": 3,
+      "featured": true,
+      "specs": {
+        "processor": "Rebel Alliance Tactical Core (classified)",
+        "ram": "32GB (military grade, probably)",
+        "storage": "1TB HDD + holographic cache",
+        "display": "Included 22-inch monitor with persistent blue glow",
+        "connectivity": "Holonet, LAN, 6x USB-A, 2x mystery ports",
+        "os": "Memory wiped. Fresh install required.",
+        "warranty": "Void. Especially void."
+      },
+      "warnings": [
+        "Beeps without warning — reason unknown",
+        "Previous owner may be looking for this",
+        "Memory wipe: 2x by JCC, 1x unknown party"
+      ],
+      "rating": 4.5,
+      "reviewCount": 12
+    },
+    {
+      "id": "JCC-0003",
+      "name": "Moisture Farm Starter Pack",
+      "tagline": "Everything a young moisture farmer needs. Mostly working. No Sith parts.",
+      "description": "The ultimate bundle for the aspiring moisture farmer, isolated hermit, or twin-sun enthusiast who needs computing on a budget. Includes a laptop of indeterminate origin, a mouse with a small crack (cosmetic), a printed manual (mostly wrong), and packing peanuts — real ones, from actual packaging material we found. The fan is loud. We know. We included earplugs. We didn't actually include earplugs. No Sith parts. Probably.",
+      "category": "bundles",
+      "image": "images/moisture-farm-starter-pack.svg",
+      "price": 890,
+      "originalPrice": 1200,
+      "discount": 26,
+      "badge": "Bundle",
+      "badgeType": "deal",
+      "condition": "Acceptable (mostly)",
+      "origin": "Outer Rim Import",
+      "inStock": true,
+      "stockCount": 11,
+      "featured": true,
+      "bundleContents": [
+        "1x Laptop (model unspecified, functional)",
+        "1x Mouse (cracked casing, cosmetic only)",
+        "1x Printed manual (accuracy not guaranteed)",
+        "Assorted packing peanuts"
+      ],
+      "specs": {
+        "processor": "Adequate",
+        "ram": "Sufficient",
+        "storage": "More than a moisture vaporator",
+        "fan": "Loud. Aggressively loud.",
+        "sithParts": "No (probably)"
+      },
+      "warnings": [
+        "Fan noise may disturb desert wildlife",
+        "Manual accuracy: approximately 60%",
+        "No Sith parts (unverified claim)"
+      ],
+      "rating": 4.0,
+      "reviewCount": 61
+    },
+    {
+      "id": "JCC-0004",
+      "name": "Droid Brain Upgrade Kit",
+      "tagline": "Sourced directly from a memory-wiped protocol unit. Very legal.",
+      "description": "Give your old computer the cognitive edge of a protocol droid — minus the opinions. The Droid Brain Upgrade Kit includes one R-Series processor core, pulled from a memory-wiped unit under fully voluntary circumstances (the droid said nothing, which JCC interprets as consent). Comes in anti-static bag. The main chip bears a faint 'CERTIFIED PRE-WIPED' stamp and a scorch mark on one corner that we're told is cosmetic. Soldering required. Soldering iron not included.",
+      "category": "parts",
+      "image": "images/droid-brain-upgrade-kit.svg",
+      "price": 340,
+      "originalPrice": 340,
+      "discount": 0,
+      "badge": "Limited",
+      "badgeType": "hot",
+      "condition": "Unknown Origin",
+      "origin": "Don't Ask",
+      "inStock": true,
+      "stockCount": 4,
+      "featured": false,
+      "specs": {
+        "chipType": "R-Series Droid Cognitive Core",
+        "compatibility": "Most systems (test first)",
+        "packaging": "Anti-static bag",
+        "installationRequired": true,
+        "solderingRequired": true,
+        "scorchMark": "Cosmetic (probably)"
+      },
+      "warnings": [
+        "Memory wipe: performed by JCC staff",
+        "Droid consent: implied by silence",
+        "Scorch mark on connector: 'cosmetic'",
+        "Soldering iron NOT included"
+      ],
+      "rating": 3.8,
+      "reviewCount": 9
+    },
+    {
+      "id": "JCC-0005",
+      "name": "TechPad Ultra Slim",
+      "tagline": "Slim as a Twi'lek. Twice as fast. Once as trustworthy.",
+      "description": "The TechPad Ultra Slim is our most premium laptop — a featherweight marvel of design that is absolutely not a repurposed datapad from a classified Imperial facility. The JCC UltraOS interface is clean, fast, and helpfully runs a telemetry upload in the background at all times. Notification permissions are pre-granted to JCC, the Hutt Crime Syndicate (newsletter only), and an unnamed third party. The screen is gorgeous. The warranty is not.",
+      "category": "laptops",
+      "image": "images/techpad-ultra-slim.svg",
+      "price": 1750,
+      "originalPrice": 1750,
+      "discount": 0,
+      "badge": "New",
+      "badgeType": "new",
+      "condition": "Like New (ish)",
+      "origin": "Outer Rim Import",
+      "inStock": true,
+      "stockCount": 5,
+      "featured": false,
+      "specs": {
+        "processor": "Ultra Core M-9 (speed: very)",
+        "ram": "16GB LPDDR5",
+        "storage": "512GB NVMe SSD",
+        "display": "13.3-inch OLED, 2560x1600",
+        "weight": "1.1kg (suspiciously light)",
+        "os": "JCC UltraOS",
+        "telemetry": "Always-on (cannot be disabled)"
+      },
+      "warnings": [
+        "Telemetry upload: continuous",
+        "Pre-granted notifications: JCC, Hutt Syndicate, Unknown Party C",
+        "Warranty: not applicable in this galaxy"
+      ],
+      "rating": 4.6,
+      "reviewCount": 22
+    },
+    {
+      "id": "JCC-0006",
+      "name": "Tatooine Tough Workstation",
+      "tagline": "Heat-tested in two suns. May exhibit unusual thermal behavior.",
+      "description": "A beast of a machine, built — or rather, left — to endure the surface conditions of Tatooine. The Tatooine Tough Workstation has been exposed to sustained temperatures exceeding 800°F, which we believe counts as quality assurance. The power button glows orange at all times (this is normal, we think). All status LEDs indicate warnings. This is also normal. The drive bays are sand-clogged but operational. Clearance pricing reflects our genuine desire to move this unit before it ignites.",
+      "category": "workstations",
+      "image": "images/tatooine-tough-workstation.svg",
+      "price": 480,
+      "originalPrice": 1100,
+      "discount": 56,
+      "badge": "Clearance",
+      "badgeType": "clearance",
+      "condition": "Acceptable (mostly)",
+      "origin": "Tatooine-native",
+      "inStock": true,
+      "stockCount": 2,
+      "featured": false,
+      "specs": {
+        "processor": "Dual Hyper-Core (both warm)",
+        "ram": "64GB ECC (sand-resistant casing)",
+        "storage": "4TB RAID (2x bays clogged)",
+        "cooling": "Industrial fans (4x, all running hot)",
+        "peakSurfaceTemp": "Exceeds thermometer range",
+        "powerButtonStatus": "Permanently orange"
+      },
+      "warnings": [
+        "Surface temperature: do not touch without protection",
+        "All LEDs indicate warnings — this is normal",
+        "Drive bays 3 and 4: sand-clogged",
+        "Clearance pricing: fire risk"
+      ],
+      "rating": 3.1,
+      "reviewCount": 5
+    },
+    {
+      "id": "JCC-0007",
+      "name": "Hyperdrive SSD 2TB",
+      "tagline": "Parsec-per-second read speeds. Slightly burned connectors included.",
+      "description": "The fastest storage device in the Outer Rim — or at least that's what we've written on the label. The Hyperdrive SSD boasts read speeds so fast we had to invent a new unit of measurement ('parsecs per second', not a real data term, JCC not liable). Connector pins 7 and 8 are slightly melted from what we describe as a 'prior high-performance event.' Unit was found in Docking Bay 94 with a sticky note reading 'DO NOT SELL.' We sold it.",
+      "category": "parts",
+      "image": "images/hyperdrive-ssd-2tb.svg",
+      "price": 220,
+      "originalPrice": 340,
+      "discount": 35,
+      "badge": "Deal",
+      "badgeType": "deal",
+      "condition": "Good (for a desert)",
+      "origin": "Outer Rim Import",
+      "inStock": true,
+      "stockCount": 14,
+      "featured": false,
+      "specs": {
+        "capacity": "2TB NVMe",
+        "readSpeed": "12 parsecs/sec (not a real unit)",
+        "writeSpeed": "8 parsecs/sec (also not a real unit)",
+        "interface": "M.2 PCIe 4.0 (connector: partially melted)",
+        "burnedPins": "7, 8",
+        "activityLED": "Blue (functional)"
+      },
+      "warnings": [
+        "Connector pins 7 & 8: melted (cosmetic, probably)",
+        "Sticky note said 'DO NOT SELL' — JCC sold it anyway",
+        "'Parsecs per second' is not a recognised data rate unit",
+        "JCC not liable for data loss during parsec-level transfers"
+      ],
+      "rating": 4.1,
+      "reviewCount": 33
+    },
+    {
+      "id": "JCC-0008",
+      "name": "Coruscant Connect™ Router",
+      "tagline": "Intercepts signals from all major planets. Feature, not a liability.",
+      "description": "Galactic-class networking hardware with reach across multiple star systems. The Coruscant Connect™ Router ships with three antennas (two standard, one mystery frequency), five ethernet ports (including one labelled 'HUTT' — function unclear), and an always-on signal interception mode that our legal team insists we describe as a 'background diagnostic process.' The 'SPY' status LED is lit by default. This is normal. The 'ERR' LED is also lit. This is less normal but consistent.",
+      "category": "parts",
+      "image": "images/coruscant-connect-router.svg",
+      "price": 310,
+      "originalPrice": 310,
+      "discount": 0,
+      "badge": "Hot",
+      "badgeType": "hot",
+      "condition": "Good (for a desert)",
+      "origin": "Don't Ask",
+      "inStock": true,
+      "stockCount": 8,
+      "featured": false,
+      "specs": {
+        "antennas": "3 (2x standard, 1x undocumented frequency)",
+        "ethernetPorts": "4x LAN, 1x WAN (labelled 'HUTT')",
+        "wifiStandard": "802.11 Galactic-X",
+        "signalRange": "Multi-planetary",
+        "interceptMode": "Always on (cannot be disabled)",
+        "statusLEDs": "PWR: green, NET: green, SPY: green, ERR: red, ???: amber"
+      },
+      "warnings": [
+        "Signal interception is an 'intentional diagnostic feature'",
+        "'SPY' LED is lit by default — expected behaviour",
+        "'HUTT' port: do not ask about the HUTT port",
+        "JCC not responsible for Imperial signal complaints"
+      ],
+      "rating": 4.3,
+      "reviewCount": 17
+    },
+    {
+      "id": "JCC-0009",
+      "name": "Battle Station Gaming Rig",
+      "tagline": "Nearly as powerful as the actual Death Star. Exhaust port may be a flaw.",
+      "description": "JCC's most powerful complete system, assembled from the finest components available — some of which may be Galactic Empire surplus, and one of which is a GPU of unknown classification that runs very hot. The full setup includes: a tower case with tempered glass panel, an RGB mechanical keyboard (both colours: red and more red), an ultra-wide gaming monitor showing a pre-installed demo of Star Destroyer Assault IV (license not included), and a power button that glows like a miniature superlaser. The exhaust port design has been flagged internally as a 'potential vulnerability.' We shipped it anyway.",
+      "category": "workstations",
+      "image": "images/battle-station-gaming-rig.svg",
+      "price": 3800,
+      "originalPrice": 3800,
+      "discount": 0,
+      "badge": "New",
+      "badgeType": "new",
+      "condition": "Like New (ish)",
+      "origin": "Don't Ask",
+      "inStock": true,
+      "stockCount": 1,
+      "featured": false,
+      "bundleContents": [
+        "1x Tower case with RGB & tempered glass",
+        "1x Ultra-wide gaming monitor (22:9)",
+        "1x RGB mechanical keyboard (red, and more red)",
+        "1x Gaming mouse (high DPI, unknown brand)"
+      ],
+      "specs": {
+        "processor": "Empire-grade Tactical Core X12",
+        "ram": "128GB DDR5 RGB",
+        "gpu": "Classification redacted (runs very hot)",
+        "storage": "4TB NVMe RAID",
+        "cooling": "Liquid cooling (exhaust port: known design flaw)",
+        "rgb": "Yes. A lot.",
+        "preInstalledGame": "Star Destroyer Assault IV (demo, no license)"
+      },
+      "warnings": [
+        "Exhaust port vulnerability: flagged, unresolved, shipped anyway",
+        "GPU classification: redacted",
+        "Pre-installed game: demo only, full license not included",
+        "RGB cannot be disabled",
+        "Power draw may trip Outer Rim grid infrastructure"
+      ],
+      "rating": 4.8,
+      "reviewCount": 6
+    }
+  ]
+}

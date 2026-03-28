@@ -1,0 +1,15 @@
+<div class="product-card">
+  <span [class]="'product-badge badge-' + product().badgeType">{{ product().badge }}</span>
+  <img class="product-image" [src]="'assets/' + product().image" [alt]="product().name" />
+  <div class="product-name">{{ product().name }}</div>
+  <div class="product-tagline">"{{ product().tagline }}"</div>
+  <div class="product-price-row">
+    <div>
+      <span class="product-price">{{ product().price | number }}cr</span>
+      @if (product().discount > 0) {
+        <span class="product-original">{{ product().originalPrice | number }}cr</span>
+      }
+    </div>
+    <button class="add-cart-btn" (click)="addToCartClick.emit(product())">+ Cart</button>
+  </div>
+</div>

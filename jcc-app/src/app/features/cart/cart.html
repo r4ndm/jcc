@@ -1,0 +1,80 @@
+@if (cartService.cartItems().length === 0) {
+  <div class="cart-empty">
+    <div class="cart-empty-icon">🛒</div>
+    <div class="cart-empty-title">Your cart is empty</div>
+    <p class="cart-empty-sub">// No units selected. The Jawas are waiting.</p>
+    <a routerLink="/catalog" class="btn-primary">Browse Catalog</a>
+  </div>
+} @else {
+  <div class="cart-layout">
+
+    <div>
+      <div class="cart-title">Your Cart <span class="cart-count">{{ cartService.itemCount() }} item{{ cartService.itemCount() === 1 ? '' : 's' }}</span></div>
+
+      @for (item of cartService.cartItems(); track item.product.id) {
+        <div class="cart-item">
+          <img class="cart-item-img" [src]="'assets/' + item.product.image" [alt]="item.product.name" />
+          <div class="cart-item-details">
+            <div class="cart-item-name">{{ item.product.name }}</div>
+            <div class="cart-item-desc">{{ item.product.category | titlecase }} · {{ item.product.origin }} · {{ item.product.condition }}</div>
+          </div>
+          <div class="qty-control">
+            <button class="qty-btn" (click)="cartService.updateQuantity(item.product.id, -1)">−</button>
+            <span class="qty-num">{{ item.quantity }}</span>
+            <button class="qty-btn" (click)="cartService.updateQuantity(item.product.id, 1)">+</button>
+          </div>
+          <div class="cart-item-price">{{ item.product.price * item.quantity | number }}cr</div>
+          <button class="item-remove" (click)="cartService.removeFromCart(item.product.id)" aria-label="Remove item">✕</button>
+        </div>
+      }
+
+      <div class="cart-actions">
+        <a routerLink="/catalog" class="btn-secondary">← Continue Shopping</a>
+      </div>
+
+      <div class="cart-notice">
+        <div class="cart-notice-label">📜 JCC PURCHASE NOTICE</div>
+        <p>All items in your cart were inspected by at least one (1) Jawa. JCC cannot confirm product provenance, original serial numbers, or whether previous owners are still in a position to claim them. By proceeding to checkout, you acknowledge you are purchasing of your own free will and that any subsequent visits from bounty hunters are a personal matter.</p>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <div class="summary-title">Order Summary</div>
+
+      <div class="summary-row">
+        <span>Subtotal ({{ cartService.itemCount() }} item{{ cartService.itemCount() === 1 ? '' : 's' }})</span>
+        <span>{{ cartService.subtotal() | number }}cr</span>
+      </div>
+      <div class="summary-row">
+        <span>Desert Shipping</span>
+        <span>{{ shipping() | number }}cr</span>
+      </div>
+      <div class="summary-row">
+        <span>JCC "Processing Fee"</span>
+        <span>{{ processingFee() | number }}cr</span>
+      </div>
+      <div class="summary-row hutt">
+        <span>Hutt Tax <em>(unavoidable)</em></span>
+        <span>{{ huttTax() | number }}cr</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>{{ total() | number }}cr</span>
+      </div>
+
+      <div class="promo-input-row">
+        <input type="text" class="promo-input" placeholder="Promo code (UTINI25?)">
+        <button class="promo-apply-btn">Apply</button>
+      </div>
+
+      <button class="checkout-btn">Proceed to Checkout</button>
+
+      <p class="summary-disclaimer">
+        Prices in Galactic Credits. JCC is not responsible for exchange rate fluctuations caused by Senate trade disputes, Sith coups, or the general chaos of living in the Outer Rim. Checkout secured by our most trustworthy Jawa, Teek.
+      </p>
+
+      <div class="summary-icons">💳 🏦 💰 🪙</div>
+    </div>
+
+  </div>
+}

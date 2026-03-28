@@ -1,0 +1,53 @@
+.catalog-header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--dim);
+  padding: 2.5rem 2rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.catalog-header-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 149, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 149, 0, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.catalog-header h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0.5rem;
+}
+
+.catalog-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 1;
+  font-style: italic;
+}
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 68px - 120px);
+}
+
+.catalog-loading {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--accent);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .catalog-layout { grid-template-columns: 1fr; }
+}

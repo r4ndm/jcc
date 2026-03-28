@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="routerFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#2a2010"/>
+      <stop offset="100%" stop-color="#1a1208"/>
+    </linearGradient>
+    <linearGradient id="routerSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#1a1208"/>
+      <stop offset="100%" stop-color="#0d0a05"/>
+    </linearGradient>
+    <linearGradient id="routerTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#221a0a"/>
+      <stop offset="100%" stop-color="#1a1208"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ── ANTENNAS (behind body, drawn first) ── -->
+  <!-- Left antenna -->
+  <line x1="32" y1="72" x2="26" y2="24" stroke="#4a3a1a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="26" y1="24" x2="24" y2="14" stroke="#4a3a1a" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24" cy="13" r="2.5" fill="#ff9500" opacity="0.8"/>
+  <!-- Centre antenna (tall, straight) -->
+  <line x1="60" y1="70" x2="60" y2="18" stroke="#4a3a1a" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="60" y1="18" x2="60" y2="8"  stroke="#4a3a1a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="60" cy="7"  r="3" fill="#ff9500" opacity="0.9"/>
+  <!-- Right antenna -->
+  <line x1="88" y1="72" x2="96" y2="26" stroke="#4a3a1a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="96" y1="26" x2="98" y2="15" stroke="#4a3a1a" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="98" cy="14" r="2.5" fill="#ff9500" opacity="0.8"/>
+
+  <!-- ── ROUTER BODY ── -->
+  <!-- Top face -->
+  <polygon points="14,70  96,70  104,76  22,76" fill="url(#routerTop)" stroke="#4a3a1a" stroke-width="0.8"/>
+  <!-- Right side face -->
+  <polygon points="96,70  104,76  104,98  96,92" fill="url(#routerSide)"/>
+  <!-- Bottom edge -->
+  <polygon points="14,92  96,92  104,98  22,98" fill="#0d0a05" stroke="#4a3a1a" stroke-width="0.5"/>
+  <!-- Front face -->
+  <polygon points="14,70  96,70  96,92  14,92" fill="url(#routerFace)" stroke="#4a3a1a" stroke-width="1"/>
+  <!-- Top highlight -->
+  <line x1="14" y1="70" x2="96" y2="70" stroke="#c8a96e" stroke-width="0.5" opacity="0.25"/>
+
+  <!-- Antenna base bumps on top face -->
+  <ellipse cx="32" cy="73" rx="5" ry="2" fill="#221a0a" stroke="#4a3a1a" stroke-width="0.6"/>
+  <ellipse cx="60" cy="72" rx="5" ry="2" fill="#221a0a" stroke="#4a3a1a" stroke-width="0.6"/>
+  <ellipse cx="88" cy="73" rx="5" ry="2" fill="#221a0a" stroke="#4a3a1a" stroke-width="0.6"/>
+
+  <!-- LED status row on front face -->
+  <circle cx="22" cy="78" r="2.2" fill="#ff9500" opacity="0.9"/>
+  <circle cx="30" cy="78" r="2.2" fill="#ff9500" opacity="0.8"/>
+  <circle cx="38" cy="78" r="2.2" fill="#ff9500" opacity="0.7"/>
+  <circle cx="46" cy="78" r="2.2" fill="#cc2200" opacity="0.85"/>
+  <circle cx="54" cy="78" r="2.2" fill="#c8a96e" opacity="0.6"/>
+  <!-- LED labels (tiny) -->
+  <line x1="20" y1="83" x2="24" y2="83" stroke="#4a3a1a" stroke-width="0.5"/>
+  <line x1="28" y1="83" x2="32" y2="83" stroke="#4a3a1a" stroke-width="0.5"/>
+  <line x1="36" y1="83" x2="40" y2="83" stroke="#4a3a1a" stroke-width="0.5"/>
+  <line x1="44" y1="83" x2="48" y2="83" stroke="#4a3a1a" stroke-width="0.5"/>
+  <line x1="52" y1="83" x2="56" y2="83" stroke="#4a3a1a" stroke-width="0.5"/>
+
+  <!-- Ethernet ports on front -->
+  <rect x="64" y="74" width="10" height="8" rx="1" fill="#0d0a05" stroke="#4a3a1a" stroke-width="0.6"/>
+  <rect x="76" y="74" width="10" height="8" rx="1" fill="#0d0a05" stroke="#4a3a1a" stroke-width="0.6"/>
+  <!-- Hutt port (slightly different colour) -->
+  <rect x="88" y="74" width="10" height="8" rx="1" fill="#1a0800" stroke="#ff9500" stroke-width="0.7" opacity="0.7"/>
+
+  <!-- Vent slots on front -->
+  <line x1="16" y1="88" x2="60" y2="88" stroke="#4a3a1a" stroke-width="0.8"/>
+  <line x1="16" y1="90" x2="60" y2="90" stroke="#4a3a1a" stroke-width="0.8"/>
+
+  <!-- Signal arcs (subtle, on top) -->
+  <path d="M54,66 Q60,60 66,66" fill="none" stroke="#ff9500" stroke-width="0.8" opacity="0.3"/>
+  <path d="M50,62 Q60,54 70,62" fill="none" stroke="#ff9500" stroke-width="0.7" opacity="0.2"/>
+  <path d="M46,58 Q60,48 74,58" fill="none" stroke="#ff9500" stroke-width="0.6" opacity="0.12"/>
+
+  <!-- Shadow -->
+  <ellipse cx="58" cy="102" rx="46" ry="4" fill="#070503" opacity="0.5"/>
+</svg>

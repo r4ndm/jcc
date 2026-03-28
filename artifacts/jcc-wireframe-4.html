@@ -1,0 +1,2925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JCC – Jawa Computer Company | Mos Eisley's #1 Tech Dealer</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #c8a96e;
+    --deep-sand: #8b6914;
+    --dark: #0d0a05;
+    --darker: #070503;
+    --panel: #1a1208;
+    --panel2: #221a0a;
+    --accent: #ff9500;
+    --accent2: #ffcc00;
+    --dim: #4a3a1a;
+    --text: #e8d09a;
+    --text-muted: #b89050;
+    --red: #cc2200;
+    --green: #4aaa44;
+    --glow: 0 0 20px rgba(255,149,0,0.4);
+    --glow2: 0 0 40px rgba(255,149,0,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.6;
+    background-image:
+      radial-gradient(ellipse at 20% 80%, rgba(139,105,20,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(255,149,0,0.05) 0%, transparent 60%);
+  }
+
+  /* SCANLINE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0,0,0,0.04) 3px,
+      rgba(0,0,0,0.04) 6px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── TOOLBAR ── */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(13,10,5,0.95);
+    border-bottom: 1px solid var(--dim);
+    backdrop-filter: blur(12px);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.8), 0 1px 0 rgba(255,149,0,0.15);
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+  }
+
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .logo-icon svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 8px rgba(255,149,0,0.6));
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .logo-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-shadow: 0 0 20px rgba(255,149,0,0.5);
+  }
+
+  .logo-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    margin-top: 3px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    color: var(--accent);
+    border-color: rgba(255,149,0,0.3);
+    background: rgba(255,149,0,0.06);
+    text-shadow: 0 0 10px rgba(255,149,0,0.4);
+  }
+
+  .nav-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  /* ── CATALOG DROPDOWN ── */
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .nav-btn--dropdown {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dropdown-caret {
+    font-size: 0.65rem;
+    opacity: 0.7;
+    transition: transform 0.2s ease;
+    display: inline-block;
+  }
+
+  .nav-dropdown:hover .dropdown-caret,
+  .nav-dropdown.open .dropdown-caret {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+
+  .nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 230px;
+    background: #110e06;
+    border: 1px solid var(--dim);
+    border-top: 2px solid var(--accent);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255,149,0,0.1);
+    z-index: 2000;
+    padding: 6px 0;
+    animation: dropdownIn 0.15s ease;
+  }
+
+  @keyframes dropdownIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+
+  .nav-dropdown:hover .nav-dropdown-menu,
+  .nav-dropdown.open .nav-dropdown-menu {
+    display: block;
+  }
+
+  /* Arrow pointer */
+  .nav-dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 6px solid var(--accent);
+  }
+
+  .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.04em;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(255,149,0,0.08);
+    color: var(--accent);
+  }
+
+  .dropdown-item.active {
+    color: var(--accent);
+    background: rgba(255,149,0,0.06);
+  }
+
+  .dropdown-item-icon {
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .dropdown-item-text {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dropdown-count {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.04);
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin-left: 8px;
+  }
+
+  .dropdown-divider {
+    height: 1px;
+    background: var(--dim);
+    margin: 5px 0;
+  }
+
+  .cart-btn {
+    background: rgba(255,149,0,0.1);
+    border: 1px solid rgba(255,149,0,0.35);
+    color: var(--accent);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    padding: 8px 18px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 8px;
+  }
+
+  .cart-btn:hover {
+    background: rgba(255,149,0,0.2);
+    box-shadow: var(--glow);
+  }
+
+  .cart-badge {
+    background: var(--accent);
+    color: var(--dark);
+    font-size: 0.65rem;
+    font-weight: 900;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── PAGE CONTENT ── */
+  .page { display: none; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HOME PAGE ── */
+  .hero {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 4rem 2rem;
+    border-bottom: 1px solid var(--dim);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 50%, rgba(139,105,20,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse at 10% 80%, rgba(255,149,0,0.06) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,149,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,149,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 680px;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 40px rgba(255,149,0,0.3);
+  }
+
+  .hero-title span { color: var(--accent); }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+    color: var(--sand);
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+    max-width: 540px;
+  }
+
+  .hero-disclaimer {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-top: 1rem;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--dark);
+    border: none;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    padding: 14px 32px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent2);
+    box-shadow: 0 0 30px rgba(255,149,0,0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--dim);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    padding: 13px 28px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    margin-left: 12px;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-jawa {
+    position: absolute;
+    right: 6%;
+    bottom: 0;
+    font-size: 9rem;
+    opacity: 0.12;
+    line-height: 1;
+    pointer-events: none;
+    filter: sepia(1);
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--dim);
+  }
+
+  .stat-item {
+    padding: 1.5rem 2rem;
+    border-right: 1px solid var(--dim);
+    position: relative;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--accent);
+    text-shadow: 0 0 20px rgba(255,149,0,0.4);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .stat-footnote {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* FEATURED PRODUCTS */
+  .section {
+    padding: 3rem 2rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--dim);
+    padding-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .section-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 0.1em;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--dim);
+    border: 1px solid var(--dim);
+  }
+
+  .product-card {
+    background: var(--panel);
+    padding: 1.5rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .product-card:hover {
+    background: var(--panel2);
+  }
+
+  .product-card:hover::before { opacity: 1; }
+
+  .product-badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .badge-hot { background: rgba(204,34,0,0.2); color: #ff4422; border: 1px solid rgba(204,34,0,0.3); }
+  .badge-new { background: rgba(74,170,68,0.2); color: var(--green); border: 1px solid rgba(74,170,68,0.3); }
+  .badge-deal { background: rgba(255,149,0,0.15); color: var(--accent); border: 1px solid rgba(255,149,0,0.3); }
+
+  .product-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .product-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+
+  .product-tagline {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .product-price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+
+  .product-price {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--accent2);
+  }
+
+  .product-original {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+    margin-left: 6px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .add-cart-btn {
+    background: rgba(255,149,0,0.12);
+    border: 1px solid rgba(255,149,0,0.3);
+    color: var(--accent);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    padding: 6px 14px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .add-cart-btn:hover {
+    background: rgba(255,149,0,0.25);
+    box-shadow: 0 0 15px rgba(255,149,0,0.3);
+  }
+
+  /* TRUST BANNER */
+  .trust-banner {
+    background: var(--panel);
+    border-top: 1px solid var(--dim);
+    border-bottom: 1px solid var(--dim);
+    padding: 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .trust-icon { font-size: 1.4rem; }
+
+  .trust-text strong {
+    display: block;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--sand);
+    letter-spacing: 0.05em;
+  }
+
+  .trust-text small {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* ── CATALOG PAGE ── */
+  .catalog-header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--dim);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .catalog-header-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,149,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,149,0,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .catalog-header h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .catalog-header p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    position: relative;
+    z-index: 1;
+    font-style: italic;
+  }
+
+  .catalog-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: calc(100vh - 68px - 120px);
+  }
+
+  .catalog-sidebar {
+    background: var(--panel);
+    border-right: 1px solid var(--dim);
+    padding: 1.5rem;
+  }
+
+  .sidebar-section {
+    margin-bottom: 2rem;
+  }
+
+  .sidebar-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--dim);
+  }
+
+  .sidebar-cat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 0;
+    cursor: pointer;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+
+  .sidebar-cat:hover { color: var(--accent); }
+  .sidebar-cat.active { color: var(--accent); font-weight: 700; }
+
+  .cat-count {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--dim);
+    background: rgba(255,255,255,0.04);
+    padding: 2px 6px;
+    border-radius: 10px;
+  }
+
+  .filter-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 0.82rem;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+
+  .filter-option:hover { color: var(--text); }
+
+  .fake-checkbox {
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--dim);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .fake-checkbox.checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .catalog-main {
+    padding: 1.5rem;
+  }
+
+  .catalog-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--dim);
+  }
+
+  .result-count {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .sort-select {
+    background: var(--panel);
+    border: 1px solid var(--dim);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.82rem;
+    padding: 6px 12px;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--dim);
+    border: 1px solid var(--dim);
+  }
+
+  /* ── CONTACT PAGE ── */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: calc(100vh - 68px);
+  }
+
+  .contact-left {
+    background: var(--panel);
+    padding: 3rem 2.5rem;
+    border-right: 1px solid var(--dim);
+  }
+
+  .contact-right {
+    padding: 3rem 2.5rem;
+  }
+
+  .contact-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-intro {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+
+  .contact-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-info-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .contact-info-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .contact-info-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .contact-info-value {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .contact-info-note {
+    font-size: 0.72rem;
+    color: var(--dim);
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  .warning-box {
+    background: rgba(204,34,0,0.08);
+    border: 1px solid rgba(204,34,0,0.25);
+    padding: 1rem 1.2rem;
+    border-radius: 2px;
+    margin-top: 1.5rem;
+  }
+
+  .warning-box-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: #ff4422;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .warning-box p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .form-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    margin-bottom: 1.8rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .form-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .form-input {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--dim);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    padding: 10px 14px;
+    border-radius: 2px;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(255,149,0,0.1);
+  }
+
+  .form-input::placeholder { color: var(--dim); }
+
+  textarea.form-input {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.5;
+  }
+
+  .form-select {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--dim);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    padding: 10px 14px;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .form-disclaimer {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-top: 0.8rem;
+    font-style: italic;
+  }
+
+  /* ── CART PAGE ── */
+  .cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 0;
+    min-height: calc(100vh - 68px);
+    align-items: start;
+    padding: 2rem;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .cart-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--dim);
+  }
+
+  .cart-item {
+    background: var(--panel);
+    border: 1px solid var(--dim);
+    padding: 1.2rem 1.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    gap: 1.2rem;
+    align-items: center;
+    margin-bottom: 1px;
+    transition: background 0.2s;
+  }
+
+  .cart-item:hover { background: var(--panel2); }
+
+  .cart-item-icon { font-size: 2rem; }
+
+  .cart-item-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 3px;
+    letter-spacing: 0.04em;
+  }
+
+  .cart-item-desc {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .qty-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .qty-btn {
+    width: 26px;
+    height: 26px;
+    background: var(--panel2);
+    border: 1px solid var(--dim);
+    color: var(--text);
+    cursor: pointer;
+    border-radius: 2px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .qty-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .qty-num { font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; min-width: 20px; text-align: center; }
+
+  .cart-item-price {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--accent2);
+    white-space: nowrap;
+  }
+
+  .cart-summary {
+    background: var(--panel);
+    border: 1px solid var(--dim);
+    padding: 1.5rem;
+    position: sticky;
+    top: 88px;
+  }
+
+  .summary-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--dim);
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding: 5px 0;
+    color: var(--text-muted);
+  }
+
+  .summary-row.total {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--accent2);
+    border-top: 1px solid var(--dim);
+    padding-top: 12px;
+    margin-top: 8px;
+  }
+
+  .checkout-btn {
+    width: 100%;
+    background: var(--accent);
+    color: var(--dark);
+    border: none;
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    padding: 15px;
+    margin-top: 1.5rem;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .checkout-btn:hover {
+    background: var(--accent2);
+    box-shadow: var(--glow);
+  }
+
+  .summary-disclaimer {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-top: 1rem;
+    font-style: italic;
+    text-align: center;
+  }
+
+  .promo-input-row {
+    display: flex;
+    gap: 6px;
+    margin: 1rem 0;
+  }
+
+  .promo-input {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--dim);
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    padding: 8px 10px;
+    border-radius: 2px;
+    outline: none;
+  }
+
+  .promo-input::placeholder { color: var(--dim); }
+
+  .promo-apply-btn {
+    background: transparent;
+    border: 1px solid var(--dim);
+    color: var(--text-muted);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .promo-apply-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--panel);
+    border-top: 1px solid var(--dim);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-top: auto;
+  }
+
+  .footer-brand .logo-title { font-size: 0.9rem; }
+  .footer-brand p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-top: 0.8rem;
+    font-style: italic;
+  }
+
+  .footer-col-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--accent);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-links { list-style: none; }
+  .footer-links li {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding: 3px 0;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .footer-links li:hover { color: var(--accent); }
+
+  .footer-bottom {
+    background: var(--darker);
+    border-top: 1px solid var(--dim);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-legal {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+  }
+
+  /* WIREFRAME LABEL */
+  .wf-label {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: rgba(255,149,0,0.12);
+    border: 1px solid rgba(255,149,0,0.25);
+    color: var(--accent);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    padding: 5px 10px;
+    border-radius: 2px;
+    z-index: 10000;
+    pointer-events: none;
+  }
+
+  /* WIREFRAME ANNOTATION */
+  .annotation {
+    display: inline-block;
+    background: rgba(255,149,0,0.08);
+    border: 1px dashed rgba(255,149,0,0.25);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.58rem;
+    color: rgba(255,149,0,0.5);
+    padding: 2px 6px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-left: 8px;
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOOLBAR -->
+<nav class="toolbar">
+  <div class="logo-area" onclick="navigate('home')">
+    <div class="logo-icon">
+      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Jawa hood shape -->
+        <ellipse cx="22" cy="28" rx="16" ry="12" fill="#1a1208" stroke="#ff9500" stroke-width="1.5"/>
+        <path d="M8 28 Q6 18 22 10 Q38 18 36 28" fill="#ff9500" opacity="0.15" stroke="#ff9500" stroke-width="1"/>
+        <!-- Glowing eyes -->
+        <circle cx="17" cy="25" r="3" fill="#ff9500" opacity="0.9"/>
+        <circle cx="27" cy="25" r="3" fill="#ff9500" opacity="0.9"/>
+        <circle cx="17" cy="25" r="1.5" fill="#ffcc00"/>
+        <circle cx="27" cy="25" r="1.5" fill="#ffcc00"/>
+        <!-- Circuit lines -->
+        <line x1="8" y1="36" x2="36" y2="36" stroke="#ff9500" stroke-width="0.5" opacity="0.4"/>
+        <line x1="12" y1="36" x2="12" y2="40" stroke="#ff9500" stroke-width="0.5" opacity="0.4"/>
+        <line x1="22" y1="36" x2="22" y2="40" stroke="#ff9500" stroke-width="0.5" opacity="0.4"/>
+        <line x1="32" y1="36" x2="32" y2="40" stroke="#ff9500" stroke-width="0.5" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-title">JCC</span>
+      <span class="logo-sub">Jawa Computer Company · Est. 0 BBY</span>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <button class="nav-btn active" id="nav-home" onclick="navigate('home')">Home</button>
+    <div class="nav-dropdown" id="nav-catalog-wrap">
+      <button class="nav-btn nav-btn--dropdown" id="nav-catalog" onclick="navigate('catalog')">
+        Catalog <span class="dropdown-caret">▾</span>
+      </button>
+      <div class="nav-dropdown-menu" id="catalog-dropdown">
+        <div class="dropdown-item" onclick="navigateCatalog('all')">
+          <span class="dropdown-item-icon">🗂️</span>
+          <span class="dropdown-item-text">All Products <span class="dropdown-count">47</span></span>
+        </div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item" onclick="navigateCatalog('laptops')">
+          <span class="dropdown-item-icon">💻</span>
+          <span class="dropdown-item-text">Laptops <span class="dropdown-count">14</span></span>
+        </div>
+        <div class="dropdown-item" onclick="navigateCatalog('desktops')">
+          <span class="dropdown-item-icon">🖥️</span>
+          <span class="dropdown-item-text">Desktops <span class="dropdown-count">11</span></span>
+        </div>
+        <div class="dropdown-item" onclick="navigateCatalog('workstations')">
+          <span class="dropdown-item-icon">🔬</span>
+          <span class="dropdown-item-text">Workstations <span class="dropdown-count">6</span></span>
+        </div>
+        <div class="dropdown-item" onclick="navigateCatalog('parts')">
+          <span class="dropdown-item-icon">🔧</span>
+          <span class="dropdown-item-text">Parts &amp; Components <span class="dropdown-count">9</span></span>
+        </div>
+        <div class="dropdown-item" onclick="navigateCatalog('bundles')">
+          <span class="dropdown-item-icon">📦</span>
+          <span class="dropdown-item-text">Bundles <span class="dropdown-count">4</span></span>
+        </div>
+        <div class="dropdown-item" onclick="navigateCatalog('clearance')">
+          <span class="dropdown-item-icon">🗑️</span>
+          <span class="dropdown-item-text">Clearance / Damaged <span class="dropdown-count">3</span></span>
+        </div>
+      </div>
+    </div>
+    <button class="nav-btn" id="nav-contact" onclick="navigate('contact')">Contact</button>
+    <button class="nav-btn" id="nav-testimonials" onclick="navigate('testimonials')">Testimonials</button>
+    <button class="cart-btn" onclick="navigate('cart')">
+      🛒 Cart
+      <span class="cart-badge">3</span>
+    </button>
+  </div>
+</nav>
+
+
+<!-- ════════════ HOME PAGE ════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-jawa">👾</div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Mos Eisley's Finest Tech Emporium</div>
+      <h1 class="hero-title">Computers You Can <span>Almost</span> Trust™</h1>
+      <p class="hero-subtitle">Premium hardware. Competitive prices. Minimal blast damage.</p>
+      <p class="hero-desc">
+        At JCC, we don't just sell computers — we redistribute pre-owned galactic technology 
+        to deserving customers at prices that reflect the, uh, <em>unique acquisition costs</em> involved. 
+        Every unit has been inspected by our certified technicians (Utini!).
+      </p>
+      <div>
+        <button class="btn-primary" onclick="navigate('catalog')">Browse Catalog</button>
+        <button class="btn-secondary" onclick="navigate('contact')">Contact Us</button>
+      </div>
+      <p class="hero-disclaimer">* JCC accepts no liability for pre-installed Imperial tracking software, scorched motherboards, or units that previously belonged to someone who "no longer requires them." Warranties void in the Outer Rim.</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-number">94%</div>
+      <div class="stat-label">Customer Survival Rate</div>
+      <div class="stat-footnote">* after unboxing</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">12,000+</div>
+      <div class="stat-label">Units "Acquired"</div>
+      <div class="stat-footnote">* source: our own records, nobody else's</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">4.1★</div>
+      <div class="stat-label">Average Rating</div>
+      <div class="stat-footnote">* unverified, mostly by us</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Known Arrests This Quarter</div>
+      <div class="stat-footnote">* Q3 data pending Hutt review</div>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-title">Featured Inventory</div>
+      <div class="section-sub">// freshly acquired stock — act fast before previous owners notice</div>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <span class="product-badge badge-hot">Hot Deal</span>
+        <span class="product-icon">💻</span>
+        <div class="product-name">Sandcrawler Pro X</div>
+        <div class="product-tagline">"Dune-tested, maybe-Empire-certified. Keyboard slightly sandy."</div>
+        <div class="product-price-row">
+          <div>
+            <span class="product-price">1,200cr</span>
+            <span class="product-original">1,800cr</span>
+          </div>
+          <button class="add-cart-btn">+ Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="product-badge badge-new">New Arrival</span>
+        <span class="product-icon">🖥️</span>
+        <div class="product-name">R2-Series Desktop</div>
+        <div class="product-tagline">"Scavenged from a Rebel hangar. Beeps occasionally. Reason unknown."</div>
+        <div class="product-price-row">
+          <div>
+            <span class="product-price">2,450cr</span>
+            <span class="product-original">3,100cr</span>
+          </div>
+          <button class="add-cart-btn">+ Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="product-badge badge-deal">Bundle</span>
+        <span class="product-icon">⌨️</span>
+        <div class="product-name">Moisture Farm Starter Pack</div>
+        <div class="product-tagline">"Everything a young moisture farmer needs. Mostly working. No Sith parts."</div>
+        <div class="product-price-row">
+          <div>
+            <span class="product-price">890cr</span>
+            <span class="product-original">1,200cr</span>
+          </div>
+          <button class="add-cart-btn">+ Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TRUST BANNER -->
+  <div class="trust-banner">
+    <div class="trust-item">
+      <span class="trust-icon">🔒</span>
+      <div class="trust-text">
+        <strong>Secure Checkout</strong>
+        <small>* Hutt-grade encryption. Don't ask about the backdoor.</small>
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🚀</span>
+      <div class="trust-text">
+        <strong>Fast Shipping</strong>
+        <small>* Desert courier. May arrive via Ronto.</small>
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🔧</span>
+      <div class="trust-text">
+        <strong>Technical Support</strong>
+        <small>* Mon–Sat, if we feel like answering.</small>
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">↩️</span>
+      <div class="trust-text">
+        <strong>30-Day Returns</strong>
+        <small>* Conditional. Subject to Jawa Council approval.</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">
+      <div class="logo-title">JCC</div>
+      <p>Mos Eisley's most trustworthy computer dealer (of the currently open ones). Proudly serving the galaxy's most discerning (and least suspicious) customers since before the Clone Wars. Probably.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li>Laptops</li><li>Desktops</li><li>Parts</li><li>Bundles</li><li>Clearance</li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li>About Us</li><li>Careers</li><li>Investor Lies</li><li>Press</li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <ul class="footer-links">
+        <li>Terms of Use</li><li>Privacy (lol)</li><li>Warranty</li><li>Disclaimer</li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span class="footer-legal">© 0 BBY–present JCC (Jawa Computer Company). All units acquired through legitimate and totally above-board channels. Mos Eisley, Tatooine, Outer Rim.</span>
+    <span class="footer-legal">Utini!™ is a registered trademark. Probably.</span>
+  </div>
+
+</div><!-- end home -->
+
+
+<!-- ════════════ CATALOG PAGE ════════════ -->
+<div class="page" id="page-catalog">
+
+  <div class="catalog-header">
+    <div class="catalog-header-grid"></div>
+    <h1>Full Product Catalog <span class="annotation">Angular route: /catalog</span></h1>
+    <p>Browse our extensive inventory of "gently pre-owned" and "lightly crash-landed" hardware. New stock added whenever the Sandcrawler returns.</p>
+  </div>
+
+  <div class="catalog-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="catalog-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Categories</div>
+        <div class="sidebar-cat active">All Products <span class="cat-count">47</span></div>
+        <div class="sidebar-cat">Laptops <span class="cat-count">14</span></div>
+        <div class="sidebar-cat">Desktops <span class="cat-count">11</span></div>
+        <div class="sidebar-cat">Workstations <span class="cat-count">6</span></div>
+        <div class="sidebar-cat">Parts & Components <span class="cat-count">9</span></div>
+        <div class="sidebar-cat">Bundles <span class="cat-count">4</span></div>
+        <div class="sidebar-cat">Clearance / Damaged <span class="cat-count">3</span></div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Price Range</div>
+        <div class="filter-option"><span class="fake-checkbox checked"></span> Under 500cr</div>
+        <div class="filter-option"><span class="fake-checkbox checked"></span> 500–1,500cr</div>
+        <div class="filter-option"><span class="fake-checkbox"></span> 1,500–3,000cr</div>
+        <div class="filter-option"><span class="fake-checkbox"></span> 3,000cr+</div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Condition</div>
+        <div class="filter-option"><span class="fake-checkbox checked"></span> Like New (ish)</div>
+        <div class="filter-option"><span class="fake-checkbox checked"></span> Good (for a desert)</div>
+        <div class="filter-option"><span class="fake-checkbox"></span> Acceptable (mostly)</div>
+        <div class="filter-option"><span class="fake-checkbox"></span> Unknown Origin</div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Origin</div>
+        <div class="filter-option"><span class="fake-checkbox"></span> Tatooine-native</div>
+        <div class="filter-option"><span class="fake-checkbox checked"></span> Outer Rim Import</div>
+        <div class="filter-option"><span class="fake-checkbox"></span> "Found" in Desert</div>
+        <div class="filter-option"><span class="fake-checkbox"></span> Don't Ask</div>
+      </div>
+    </aside>
+
+    <!-- MAIN GRID -->
+    <main class="catalog-main">
+      <div class="catalog-toolbar">
+        <div class="result-count">// 47 units found · 12 filtered · showing 1–9</div>
+        <select class="sort-select">
+          <option>Sort: Most Suspicious Discount</option>
+          <option>Price: Low → High</option>
+          <option>Price: High → Low</option>
+          <option>Newest Acquisition</option>
+          <option>Best (Self-Rated)</option>
+        </select>
+      </div>
+
+      <div class="catalog-grid">
+
+        <div class="product-card">
+          <span class="product-badge badge-hot">Best Seller</span>
+          <span class="product-icon">💻</span>
+          <div class="product-name">Sandcrawler Pro X</div>
+          <div class="product-tagline">"Keyboard slightly crunchy. Grit is a feature, not a bug."</div>
+          <div class="product-price-row">
+            <span class="product-price">1,200cr</span>
+            <button class="add-cart-btn">+ Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <span class="product-badge badge-new">New</span>
+          <span class="product-icon">🖥️</span>
+          <div class="product-name">R2-Series Desktop</div>
+          <div class="product-tagline">"Rebel-grade internals. We asked no questions. You shouldn't either."</div>
+          <div class="product-price-row">
+            <span class="product-price">2,450cr</span>
+            <button class="add-cart-btn">+ Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <span class="product-badge badge-deal">Bundle</span>
+          <span class="product-icon">📦</span>
+          <div class="product-name">Moisture Farm Starter</div>
+          <div class="product-tagline">"Perfect for lonely Lars-type uncles. Fan is loud but spirited."</div>
+          <div class="product-price-row">
+            <span class="product-price">890cr</span>
+            <button class="add-cart-btn">+ Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <span class="product-badge badge-hot">Limited</span>
+          <span class="product-icon">🔧</span>
+          <div class="product-name">Droid Brain Upgrade Kit</div>
+          <div class="product-tagline">"Sourced directly from a memory-wiped protocol unit. Very legal."</div>
+          <div class="product-price-row">
+            <span class="product-price">340cr</span>
+            <button class="add-cart-btn">+ Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <span class="product-badge badge-new">New</span>
+          <span class="product-icon">🖱️</span>
+          <div class="product-name">TechPad Ultra Slim</div>
+          <div class="product-tagline">"Slim as a Twi'lek. Twice as fast. Once as trustworthy."</div>
+          <div class="product-price-row">
+            <span class="product-price">1,750cr</span>
+            <button class="add-cart-btn">+ Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <span class="product-badge" style="background:rgba(74,170,68,0.1);color:#888;border:1px solid #333;">Clearance</span>
+          <span class="product-icon">🗑️</span>
+          <div class="product-name">Tatooine Tough Workstation</div>
+          <div class="product-tagline">"Heat-tested in two suns. May exhibit unusual thermal behavior."</div>
+          <div class="product-price-row">
+            <span class="product-price">480cr</span>
+            <button class="add-cart-btn">+ Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <span class="product-badge badge-deal">Deal</span>
+          <span class="product-icon">💾</span>
+          <div class="product-name">Hyperdrive SSD 2TB</div>
+          <div class="product-tagline">"Parsec-per-second read speeds. Slightly burned connectors included."</div>
+          <div class="product-price-row">
+            <span class="product-price">220cr</span>
+            <button class="add-cart-btn">+ Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <span class="product-badge badge-hot">Hot</span>
+          <span class="product-icon">📡</span>
+          <div class="product-name">Coruscant Connect™ Router</div>
+          <div class="product-tagline">"Intercepts signals from all major planets. Feature, not a liability."</div>
+          <div class="product-price-row">
+            <span class="product-price">310cr</span>
+            <button class="add-cart-btn">+ Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <span class="product-badge badge-new">New</span>
+          <span class="product-icon">🎮</span>
+          <div class="product-name">Battle Station Gaming Rig</div>
+          <div class="product-tagline">"Nearly as powerful as the actual Death Star. Exhaust port may be a flaw."</div>
+          <div class="product-price-row">
+            <span class="product-price">3,800cr</span>
+            <button class="add-cart-btn">+ Cart</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+</div><!-- end catalog -->
+
+
+<!-- ════════════ CONTACT PAGE ════════════ -->
+<div class="page" id="page-contact">
+
+  <div class="contact-layout">
+
+    <div class="contact-left">
+      <h1 class="contact-title">Get In Touch <span class="annotation">Angular route: /contact</span></h1>
+      <p class="contact-intro">
+        We <em>welcome</em> your questions, complaints, and credits. Response times vary depending on Sandcrawler schedules, 
+        sandstorm frequency, and whether anyone is currently being chased by Tusken Raiders.
+      </p>
+
+      <div class="contact-info-block">
+        <div class="contact-info-item">
+          <span class="contact-info-icon">📍</span>
+          <div>
+            <div class="contact-info-label">Headquarters</div>
+            <div class="contact-info-value">Unit 7, Dune Sea Industrial Estate<br>Mos Eisley, Tatooine, Outer Rim</div>
+            <div class="contact-info-note">* Enter at own risk. Avoid alley behind the Cantina.</div>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <span class="contact-info-icon">📡</span>
+          <div>
+            <div class="contact-info-label">Holonet Frequency</div>
+            <div class="contact-info-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4a3f3e2324230a202b3d2b2925383a643e2b3e64253f3e2f38382327">[email&#160;protected]</a></div>
+            <div class="contact-info-note">* Encrypted. Not because we're hiding anything. Just habit.</div>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <span class="contact-info-icon">🕐</span>
+          <div>
+            <div class="contact-info-label">Operating Hours</div>
+            <div class="contact-info-value">Mon–Sat: Sunrise to First Sunset<br>Sun: Closed (Sandcrawler maintenance)</div>
+            <div class="contact-info-note">* Tatooine has two suns. We stop at the first one. We're not animals.</div>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <span class="contact-info-icon">🚨</span>
+          <div>
+            <div class="contact-info-label">Emergency Support</div>
+            <div class="contact-info-value">Shout "UTINI!" loudly near Mos Eisley spaceport</div>
+            <div class="contact-info-note">* Results not guaranteed. We scatter when shouted at. Instinct.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="warning-box">
+        <div class="warning-box-title">⚠ Legal Notice</div>
+        <p>JCC expressly denies all knowledge of any Imperial property that may or may not have passed through our facility. 
+        Any resemblance between our products and items listed on Galactic Missing Property notices is purely coincidental 
+        and frankly offensive to suggest.</p>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <div class="form-title">Send Us a Message <span class="annotation">[Angular Reactive Form]</span></div>
+
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" placeholder="e.g. Han Solo (aliases accepted)">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Your Email / Holonet Address</label>
+        <input type="email" class="form-input" placeholder="e.g. not-a-spy@tatooine.com">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Subject / Nature of Inquiry</label>
+        <select class="form-select">
+          <option value="">— Select a reason for contact —</option>
+          <option>Pre-sale question (I have credits)</option>
+          <option>Order status (where's my stuff)</option>
+          <option>Technical support (it exploded)</option>
+          <option>Return / refund (lol, sure)</option>
+          <option>Report a scam (we'll look into it)</option>
+          <option>Praise & Compliments (Utini!)</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Order Reference <small style="color:var(--dim)">(if applicable)</small></label>
+        <input type="text" class="form-input" placeholder="JCC-XXXXX or 'I lost it'">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" placeholder="Describe your issue. Be specific. We can't read minds (yet — R&D is working on it)."></textarea>
+      </div>
+
+      <button class="btn-primary" style="width:100%">Transmit Message</button>
+      <p class="form-disclaimer">
+        By submitting this form you agree that JCC may share your details with trusted partners 
+        (Jabba the Hutt, various bounty hunters, the Mos Eisley spaceport cantina newsletter). 
+        Responses within 3–5 galactic business days, or possibly never.
+      </p>
+    </div>
+
+  </div>
+</div><!-- end contact -->
+
+
+<!-- ════════════ CART PAGE ════════════ -->
+<div class="page" id="page-cart">
+  <div class="cart-layout">
+
+    <div>
+      <div class="cart-title">Your Cart <span class="annotation">Angular route: /cart · 3 items</span></div>
+
+      <div class="cart-item">
+        <span class="cart-item-icon">💻</span>
+        <div>
+          <div class="cart-item-name">Sandcrawler Pro X</div>
+          <div class="cart-item-desc">Laptop · Outer Rim Import · Condition: Good (for a desert)</div>
+        </div>
+        <div class="qty-control">
+          <button class="qty-btn">−</button>
+          <span class="qty-num">1</span>
+          <button class="qty-btn">+</button>
+        </div>
+        <div class="cart-item-price">1,200cr</div>
+      </div>
+
+      <div class="cart-item">
+        <span class="cart-item-icon">📡</span>
+        <div>
+          <div class="cart-item-name">Coruscant Connect™ Router</div>
+          <div class="cart-item-desc">Networking · "Don't Ask" Origin · Condition: Surprisingly Fine</div>
+        </div>
+        <div class="qty-control">
+          <button class="qty-btn">−</button>
+          <span class="qty-num">2</span>
+          <button class="qty-btn">+</button>
+        </div>
+        <div class="cart-item-price">620cr</div>
+      </div>
+
+      <div class="cart-item">
+        <span class="cart-item-icon">💾</span>
+        <div>
+          <div class="cart-item-name">Hyperdrive SSD 2TB</div>
+          <div class="cart-item-desc">Storage · Parts & Components · Condition: Acceptable (mostly)</div>
+        </div>
+        <div class="qty-control">
+          <button class="qty-btn">−</button>
+          <span class="qty-num">1</span>
+          <button class="qty-btn">+</button>
+        </div>
+        <div class="cart-item-price">220cr</div>
+      </div>
+
+      <!-- Continue Shopping -->
+      <div style="margin-top:1.5rem">
+        <button class="btn-secondary" onclick="navigate('catalog')" style="margin-left:0">← Continue Shopping</button>
+      </div>
+
+      <!-- Disclaimer block -->
+      <div style="margin-top:2rem; background:var(--panel); border:1px solid var(--dim); padding:1.2rem; border-radius:2px;">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--accent);letter-spacing:0.2em;margin-bottom:0.5rem;">📜 JCC PURCHASE NOTICE</div>
+        <p style="font-size:0.78rem;color:var(--text-muted);line-height:1.7;font-style:italic;">
+          All items in your cart were inspected by at least one (1) Jawa. JCC cannot confirm product 
+          provenance, original serial numbers, or whether previous owners are still in a position to 
+          claim them. By proceeding to checkout, you acknowledge you are purchasing of your own free will 
+          and that any subsequent visits from bounty hunters are a personal matter.
+        </p>
+      </div>
+    </div>
+
+    <!-- SUMMARY PANEL -->
+    <div class="cart-summary">
+      <div class="summary-title">Order Summary</div>
+
+      <div class="summary-row">
+        <span>Subtotal (4 items)</span>
+        <span>2,040cr</span>
+      </div>
+      <div class="summary-row">
+        <span>Desert Shipping</span>
+        <span>85cr</span>
+      </div>
+      <div class="summary-row">
+        <span>JCC "Processing Fee"</span>
+        <span>50cr</span>
+      </div>
+      <div class="summary-row">
+        <span style="font-style:italic;font-size:0.78rem;color:var(--dim)">Hutt Tax (unavoidable)</span>
+        <span style="color:var(--dim)">120cr</span>
+      </div>
+      <div class="summary-row" style="color:var(--green);font-size:0.82rem;">
+        <span>Loyalty Discount</span>
+        <span>–100cr</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>2,195cr</span>
+      </div>
+
+      <div class="promo-input-row">
+        <input type="text" class="promo-input" placeholder="Promo code (UTINI25?)">
+        <button class="promo-apply-btn">Apply</button>
+      </div>
+
+      <button class="checkout-btn">Proceed to Checkout</button>
+
+      <p class="summary-disclaimer">
+        Prices in Galactic Credits. JCC is not responsible for exchange rate fluctuations caused by 
+        Senate trade disputes, Sith coups, or the general chaos of living in the Outer Rim. 
+        Checkout secured by our most trustworthy Jawa, Teek.
+      </p>
+
+      <div style="display:flex;justify-content:center;gap:12px;margin-top:1rem;font-size:1.2rem;opacity:0.35;">
+        💳 🏦 💰 🪙
+      </div>
+    </div>
+
+  </div>
+</div><!-- end cart -->
+
+
+<!-- ════════════ TESTIMONIALS PAGE ════════════ -->
+<div class="page" id="page-testimonials">
+
+  <style>
+    /* ── TESTIMONIALS PAGE STYLES ── */
+    .testi-header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--dim);
+      padding: 2.5rem 2rem 2rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .testi-header-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,149,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,149,0,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .testi-header h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 0.5rem;
+    }
+    .testi-header p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 1;
+      font-style: italic;
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+    .testi-header-stars {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      position: relative;
+      z-index: 1;
+      letter-spacing: 4px;
+    }
+
+    .testi-disclaimer-bar {
+      background: rgba(204,34,0,0.07);
+      border-bottom: 1px solid rgba(204,34,0,0.2);
+      padding: 0.6rem 2rem;
+      text-align: center;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.62rem;
+      color: #cc6655;
+      letter-spacing: 0.1em;
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--dim);
+      border: 1px solid var(--dim);
+      margin: 2rem;
+    }
+
+    /* 5th card spans full width */
+    .testi-card:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .testi-card {
+      background: var(--panel);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .testi-card:hover { background: var(--panel2); }
+
+    /* Top glimmer line */
+    .testi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .testi-card:hover::before { opacity: 1; }
+
+    .testi-photo-strip {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background: #0a0804;
+      border-bottom: 1px solid var(--dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .testi-photo-strip svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .testi-photo-label {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.55rem;
+      color: rgba(255,149,0,0.4);
+      letter-spacing: 0.1em;
+      background: rgba(0,0,0,0.5);
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    .testi-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .testi-stars {
+      color: var(--accent2);
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      margin-bottom: 0.8rem;
+    }
+
+    .testi-quote {
+      font-size: 1.0rem;
+      color: var(--text);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1.2rem;
+      flex: 1;
+      position: relative;
+      padding-left: 1.2rem;
+    }
+
+    .testi-quote::before {
+      content: '"';
+      position: absolute;
+      left: 0;
+      top: -4px;
+      font-family: 'Orbitron', monospace;
+      font-size: 1.8rem;
+      color: var(--accent);
+      opacity: 0.4;
+      line-height: 1;
+    }
+
+    .testi-duress {
+      background: rgba(204,34,0,0.07);
+      border: 1px solid rgba(204,34,0,0.2);
+      border-radius: 2px;
+      padding: 0.6rem 0.9rem;
+      margin-bottom: 1rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.62rem;
+      color: #cc6655;
+      line-height: 1.55;
+      letter-spacing: 0.03em;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--dim);
+      padding-top: 1rem;
+      margin-top: auto;
+    }
+
+    .testi-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--panel2);
+      border: 2px solid var(--dim);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      overflow: hidden;
+    }
+
+    .testi-name {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .testi-meta {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .testi-verified {
+      margin-left: auto;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.58rem;
+      color: var(--green);
+      border: 1px solid rgba(74,170,68,0.3);
+      padding: 2px 7px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .testi-bottom-banner {
+      margin: 0 2rem 2rem;
+      background: var(--panel);
+      border: 1px solid var(--dim);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .testi-cta-text {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .testi-cta-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 3px;
+    }
+  </style>
+
+  <!-- HEADER -->
+  <div class="testi-header">
+    <div class="testi-header-grid"></div>
+    <div class="testi-header-stars">★★★★★</div>
+    <h1>Customer Testimonials <span class="annotation">Angular route: /testimonials</span></h1>
+    <p>Don't just take our word for it — take the word of these completely voluntary and unpressured customers 
+    who reached out entirely of their own free will with no prompting whatsoever from any armed Jawas.</p>
+  </div>
+
+  <div class="testi-disclaimer-bar">
+    ⚠ LEGAL NOTICE: All testimonials are 100% genuine. Customers were not coerced, bribed, or threatened with re-acquisition of personal property. Any similarities to hostage statements are coincidental.
+  </div>
+
+  <div class="testi-grid">
+
+    <!-- ── TESTIMONIAL 1: Han Solo ── -->
+    <div class="testi-card">
+      <div class="testi-photo-strip">
+        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bg1" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stop-color="#1a1208"/>
+              <stop offset="100%" stop-color="#070503"/>
+            </radialGradient>
+            <radialGradient id="glow1" cx="50%" cy="40%" r="50%">
+              <stop offset="0%" stop-color="#ff9500" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#ff9500" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="500" height="200" fill="url(#bg1)"/>
+          <rect width="500" height="200" fill="url(#glow1)"/>
+          <!-- Desert floor -->
+          <ellipse cx="250" cy="195" rx="280" ry="30" fill="#1a1005" opacity="0.8"/>
+          <!-- Sand dunes bg -->
+          <ellipse cx="80" cy="185" rx="100" ry="25" fill="#2a1a08" opacity="0.6"/>
+          <ellipse cx="420" cy="188" rx="110" ry="22" fill="#2a1a08" opacity="0.6"/>
+
+          <!-- TWO SUNS -->
+          <circle cx="60" cy="35" r="12" fill="#ffcc00" opacity="0.6"/>
+          <circle cx="60" cy="35" r="18" fill="#ff9500" opacity="0.15"/>
+          <circle cx="110" cy="25" r="9" fill="#ffcc00" opacity="0.5"/>
+          <circle cx="110" cy="25" r="14" fill="#ff9500" opacity="0.12"/>
+
+          <!-- ─ JAWA (left) handing laptop ─ -->
+          <!-- Jawa robe -->
+          <ellipse cx="130" cy="175" rx="28" ry="10" fill="#1a0e04" opacity="0.5"/>
+          <path d="M108 175 Q118 100 130 90 Q142 100 152 175 Z" fill="#1f1308"/>
+          <path d="M112 175 Q120 110 130 95 Q140 110 148 175 Z" fill="#2a1a0a"/>
+          <!-- Jawa hood -->
+          <ellipse cx="130" cy="90" rx="18" ry="16" fill="#2a1a0a"/>
+          <ellipse cx="130" cy="85" rx="16" ry="14" fill="#1f1308"/>
+          <!-- Jawa glowing eyes -->
+          <circle cx="124" cy="85" r="4" fill="#ff9500" opacity="0.9"/>
+          <circle cx="136" cy="85" r="4" fill="#ff9500" opacity="0.9"/>
+          <circle cx="124" cy="85" r="2" fill="#ffcc00"/>
+          <circle cx="136" cy="85" r="2" fill="#ffcc00"/>
+          <!-- Jawa arms extending laptop -->
+          <line x1="148" y1="130" x2="185" y2="140" stroke="#2a1a0a" stroke-width="8" stroke-linecap="round"/>
+          <line x1="112" y1="130" x2="108" y2="145" stroke="#2a1a0a" stroke-width="8" stroke-linecap="round"/>
+          <!-- Laptop being handed -->
+          <rect x="170" y="133" width="50" height="34" rx="2" fill="#0d0a05" stroke="#ff9500" stroke-width="1.5"/>
+          <rect x="173" y="136" width="44" height="22" rx="1" fill="#111" stroke="#ff9500" stroke-width="0.5" opacity="0.6"/>
+          <!-- Screen glow -->
+          <rect x="174" y="137" width="42" height="20" rx="1" fill="#ff9500" opacity="0.08"/>
+          <!-- Laptop hinge -->
+          <rect x="170" y="167" width="50" height="4" rx="1" fill="#1a1208" stroke="#4a3a1a" stroke-width="1"/>
+
+          <!-- ─ HAN SOLO (right) ─ -->
+          <!-- Body / vest -->
+          <ellipse cx="320" cy="180" rx="32" ry="12" fill="#1a1005" opacity="0.5"/>
+          <!-- Legs -->
+          <rect x="305" y="155" width="12" height="28" rx="3" fill="#1a2a4a"/>
+          <rect x="322" y="155" width="12" height="28" rx="3" fill="#1a2a4a"/>
+          <!-- Boots -->
+          <rect x="303" y="178" width="14" height="8" rx="2" fill="#0d0d0d"/>
+          <rect x="320" y="178" width="14" height="8" rx="2" fill="#0d0d0d"/>
+          <!-- Shirt -->
+          <rect x="302" y="120" width="36" height="40" rx="4" fill="#d4c4a0"/>
+          <!-- Vest -->
+          <rect x="302" y="120" width="14" height="40" rx="2" fill="#1a1a1a"/>
+          <rect x="322" y="120" width="16" height="40" rx="2" fill="#1a1a1a"/>
+          <!-- Neck -->
+          <rect x="314" y="108" width="12" height="16" rx="3" fill="#c8a878"/>
+          <!-- Head -->
+          <ellipse cx="320" cy="100" rx="18" ry="20" fill="#c8a878"/>
+          <!-- Hair -->
+          <ellipse cx="320" cy="82" rx="18" ry="8" fill="#5a3a1a"/>
+          <path d="M302 90 Q304 82 320 80 Q336 82 338 90" fill="#5a3a1a"/>
+          <!-- Eyes - wide/nervous -->
+          <ellipse cx="313" cy="98" rx="4" ry="4.5" fill="white"/>
+          <ellipse cx="327" cy="98" rx="4" ry="4.5" fill="white"/>
+          <circle cx="314" cy="99" r="2.5" fill="#3a2a10"/>
+          <circle cx="328" cy="99" r="2.5" fill="#3a2a10"/>
+          <!-- Pupils darting sideways (nervous) -->
+          <circle cx="315" cy="99" r="1.2" fill="#111"/>
+          <circle cx="327" cy="99" r="1.2" fill="#111"/>
+          <!-- Sweat drop -->
+          <path d="M338 92 Q340 96 338 100 Q335 96 338 92" fill="#88ccee" opacity="0.6"/>
+          <!-- Nervous smile / grimace -->
+          <path d="M311 110 Q320 115 329 110" fill="none" stroke="#8a6040" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Han's arm taking laptop nervously -->
+          <line x1="302" y1="135" x2="222" y2="145" stroke="#d4c4a0" stroke-width="7" stroke-linecap="round"/>
+          <!-- Han's other arm - stiff at side -->
+          <line x1="338" y1="130" x2="348" y2="158" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round"/>
+          <!-- Blaster holster (empty - Jawas took it) -->
+          <rect x="338" y="148" width="8" height="14" rx="2" fill="#2a2a2a" opacity="0.7"/>
+          <!-- Small Jawa nearby with blaster -->
+          <path d="M365 175 Q370 148 375 142 Q380 148 385 175 Z" fill="#1f1308"/>
+          <ellipse cx="375" cy="142" rx="10" ry="9" fill="#2a1a0a"/>
+          <circle cx="372" cy="141" r="2.5" fill="#ff9500" opacity="0.9"/>
+          <circle cx="378" cy="141" r="2.5" fill="#ff9500" opacity="0.9"/>
+          <circle cx="372" cy="141" r="1.2" fill="#ffcc00"/>
+          <circle cx="378" cy="141" r="1.2" fill="#ffcc00"/>
+          <!-- Blaster pointing at Han -->
+          <rect x="382" y="139" width="20" height="5" rx="1" fill="#3a3a3a"/>
+          <rect x="385" y="137" width="8" height="3" rx="1" fill="#2a2a2a"/>
+
+          <!-- Caption label -->
+          <text x="250" y="195" text-anchor="middle" font-family="monospace" font-size="9" fill="#ff9500" opacity="0.5">SCENE: MOS EISLEY BACK ALLEY · TOTALLY VOLUNTARY TRANSACTION</text>
+        </svg>
+        <div class="testi-photo-label">SCENE REF #7741-B</div>
+      </div>
+      <div class="testi-body">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">
+          I wasn't going to buy anything, but the Jawas were very… persuasive. The laptop is fine. It's great. 
+          It's the best laptop I've ever had and I am saying this completely of my own free will with no one 
+          standing behind me. The blaster holster feature was a — wait, that's not a feature, that's where 
+          they put my actual blaster. Anyway. Five stars. Definitely five stars. Please.
+        </div>
+        <div class="testi-duress">
+          📋 JCC VERIFICATION NOTE: Mr. Solo submitted this review promptly and without any hesitation. 
+          The slight tremor in his writing hand is attributed to "excitement about the product."
+        </div>
+        <div class="testi-author">
+          <div class="testi-avatar">🧑‍🚀</div>
+          <div>
+            <div class="testi-name">Han Solo</div>
+            <div class="testi-meta">Smuggler · Millennium Falcon, Docking Bay 94 · Verified Purchase</div>
+          </div>
+          <div class="testi-verified">✓ VERIFIED</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TESTIMONIAL 2: Princess Leia ── -->
+    <div class="testi-card">
+      <div class="testi-photo-strip">
+        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bg2" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stop-color="#0a0d1a"/>
+              <stop offset="100%" stop-color="#070503"/>
+            </radialGradient>
+          </defs>
+          <rect width="500" height="200" fill="url(#bg2)"/>
+          <!-- Stars bg -->
+          <circle cx="30" cy="20" r="1" fill="white" opacity="0.5"/>
+          <circle cx="80" cy="45" r="1.2" fill="white" opacity="0.4"/>
+          <circle cx="150" cy="15" r="0.8" fill="white" opacity="0.6"/>
+          <circle cx="200" cy="35" r="1" fill="white" opacity="0.3"/>
+          <circle cx="380" cy="25" r="1.2" fill="white" opacity="0.5"/>
+          <circle cx="440" cy="10" r="0.8" fill="white" opacity="0.4"/>
+          <circle cx="470" cy="50" r="1" fill="white" opacity="0.3"/>
+          <!-- Rebel ship silhouette bg -->
+          <ellipse cx="420" cy="60" rx="55" ry="18" fill="#ffffff" opacity="0.03"/>
+
+          <!-- TABLE / DESK (JCC counter) -->
+          <rect x="120" y="148" width="260" height="8" rx="2" fill="#2a1a0a" stroke="#4a3a1a" stroke-width="1"/>
+          <rect x="130" y="155" width="8" height="40" fill="#1a1005"/>
+          <rect x="362" y="155" width="8" height="40" fill="#1a1005"/>
+          <!-- JCC sign on counter -->
+          <rect x="215" y="130" width="70" height="20" rx="2" fill="#0d0a05" stroke="#ff9500" stroke-width="1"/>
+          <text x="250" y="144" text-anchor="middle" font-family="monospace" font-size="8" fill="#ff9500">JCC · UTINI!</text>
+
+          <!-- ─ JAWA behind counter ─ -->
+          <path d="M228 148 Q235 100 245 88 Q255 100 262 148 Z" fill="#1f1308"/>
+          <ellipse cx="245" cy="88" rx="16" ry="14" fill="#2a1a0a"/>
+          <circle cx="239" cy="87" r="3.5" fill="#ff9500" opacity="0.95"/>
+          <circle cx="251" cy="87" r="3.5" fill="#ff9500" opacity="0.95"/>
+          <circle cx="239" cy="87" r="1.8" fill="#ffcc00"/>
+          <circle cx="251" cy="87" r="1.8" fill="#ffcc00"/>
+          <!-- Jawa arm pushing desktop box -->
+          <line x1="262" y1="120" x2="290" y2="135" stroke="#2a1a0a" stroke-width="7" stroke-linecap="round"/>
+          <!-- Desktop box on counter -->
+          <rect x="288" y="118" width="44" height="32" rx="2" fill="#0d0a05" stroke="#ff9500" stroke-width="1.5"/>
+          <rect x="292" y="122" width="36" height="20" fill="#0a0a0a"/>
+          <rect x="293" y="123" width="34" height="18" fill="#ff9500" opacity="0.06"/>
+          <!-- JCC sticker on box (crooked) -->
+          <rect x="300" y="128" width="22" height="8" rx="1" fill="#ff9500" opacity="0.3" transform="rotate(-5 310 132)"/>
+          <text x="311" y="134" text-anchor="middle" font-family="monospace" font-size="5" fill="#ffcc00" transform="rotate(-5 311 134)">JCC™</text>
+
+          <!-- ─ PRINCESS LEIA ─ -->
+          <!-- Body white dress -->
+          <path d="M330 148 Q334 120 345 108 Q356 120 360 148 Z" fill="#e8e8e8"/>
+          <!-- Legs suggested -->
+          <rect x="337" y="148" width="8" height="20" rx="2" fill="#d8d8d8"/>
+          <rect x="348" y="148" width="8" height="20" rx="2" fill="#d8d8d8"/>
+          <!-- Arms - one on hip (defiant), one reluctantly holding receipt -->
+          <line x1="330" y1="120" x2="318" y2="135" stroke="#e8e8e8" stroke-width="6" stroke-linecap="round"/>
+          <!-- Hand on hip -->
+          <line x1="360" y1="120" x2="372" y2="132" stroke="#e8e8e8" stroke-width="6" stroke-linecap="round"/>
+          <!-- Receipt in hand -->
+          <rect x="370" y="128" width="14" height="20" rx="1" fill="#fffde8" stroke="#ccc" stroke-width="0.5"/>
+          <line x1="372" y1="132" x2="382" y2="132" stroke="#ccc" stroke-width="0.8"/>
+          <line x1="372" y1="135" x2="382" y2="135" stroke="#ccc" stroke-width="0.8"/>
+          <line x1="372" y1="138" x2="378" y2="138" stroke="#ccc" stroke-width="0.8"/>
+          <!-- Neck -->
+          <rect x="341" y="96" width="10" height="14" rx="3" fill="#e8c8a0"/>
+          <!-- Head -->
+          <ellipse cx="346" cy="88" rx="16" ry="18" fill="#e8c8a0"/>
+          <!-- Hair buns! -->
+          <circle cx="330" cy="82" r="10" fill="#2a1a0a"/>
+          <circle cx="362" cy="82" r="10" fill="#2a1a0a"/>
+          <ellipse cx="346" cy="72" rx="14" ry="6" fill="#2a1a0a"/>
+          <!-- Eyes - narrow / unimpressed -->
+          <ellipse cx="340" cy="88" rx="3.5" ry="2.5" fill="white"/>
+          <ellipse cx="352" cy="88" rx="3.5" ry="2.5" fill="white"/>
+          <circle cx="340.5" cy="88.5" r="2" fill="#3a2510"/>
+          <circle cx="352.5" cy="88.5" r="2" fill="#3a2510"/>
+          <!-- Eyebrows raised skeptically -->
+          <path d="M337 83 Q340 81 344 83" fill="none" stroke="#2a1a0a" stroke-width="1.5"/>
+          <path d="M349 83 Q352 81 356 83" fill="none" stroke="#2a1a0a" stroke-width="1.5"/>
+          <!-- Thin pressed lips -->
+          <path d="M340 97 Q346 99 352 97" fill="none" stroke="#b87860" stroke-width="1.5" stroke-linecap="round"/>
+
+          <text x="250" y="196" text-anchor="middle" font-family="monospace" font-size="9" fill="#ff9500" opacity="0.5">SCENE: JCC STOREFRONT · ALDERAANIAN DIPLOMATIC IMMUNITY NOT ACCEPTED</text>
+        </svg>
+        <div class="testi-photo-label">SCENE REF #2245-A</div>
+      </div>
+      <div class="testi-body">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">
+          The desktop unit is <em>fine</em>. Just fine. I was informed — very firmly — that it is the pinnacle 
+          of galactic computing and that I would be "writing a nice review now, yes?" The fan makes a sound 
+          like a wounded Bantha but I am told this is "premium active cooling." I have led a Rebellion. 
+          I have faced Darth Vader. Nothing prepared me for Jawa customer service.
+        </div>
+        <div class="testi-duress">
+          📋 JCC VERIFICATION NOTE: Her Highness initially gave 2 stars. She was gently reminded that 
+          her ship was parked in our tow zone. Review updated within minutes. We consider this a success.
+        </div>
+        <div class="testi-author">
+          <div class="testi-avatar">👸</div>
+          <div>
+            <div class="testi-name">Princess Leia Organa</div>
+            <div class="testi-meta">Senator · Alderaan (formerly) · Reluctant Purchaser</div>
+          </div>
+          <div class="testi-verified">✓ VERIFIED</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TESTIMONIAL 3: Obi-Wan ── -->
+    <div class="testi-card">
+      <div class="testi-photo-strip">
+        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bg3" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stop-color="#0d0a05"/>
+              <stop offset="100%" stop-color="#050503"/>
+            </radialGradient>
+          </defs>
+          <rect width="500" height="200" fill="url(#bg3)"/>
+          <!-- Sandy ground -->
+          <ellipse cx="250" cy="195" rx="300" ry="25" fill="#1a1005" opacity="0.7"/>
+
+          <!-- ─ SANDCRAWLER silhouette background ─ -->
+          <rect x="20" y="90" width="160" height="90" rx="5" fill="#1a1005" opacity="0.6"/>
+          <rect x="25" y="70" width="90" height="30" rx="3" fill="#1a1005" opacity="0.6"/>
+          <!-- Sandcrawler wheels -->
+          <circle cx="50" cy="180" r="16" fill="#111" stroke="#2a1a0a" stroke-width="2"/>
+          <circle cx="50" cy="180" r="8" fill="#0a0805"/>
+          <circle cx="110" cy="180" r="16" fill="#111" stroke="#2a1a0a" stroke-width="2"/>
+          <circle cx="110" cy="180" r="8" fill="#0a0805"/>
+          <circle cx="165" cy="180" r="16" fill="#111" stroke="#2a1a0a" stroke-width="2"/>
+          <circle cx="165" cy="180" r="8" fill="#0a0805"/>
+          <!-- Sandcrawler door/ramp open -->
+          <rect x="140" y="118" width="40" height="60" rx="2" fill="#0a0a05" stroke="#ff9500" stroke-width="1" opacity="0.8"/>
+
+          <!-- ─ OBI-WAN (center) ─ -->
+          <!-- Robe -->
+          <path d="M228 185 Q234 130 248 115 Q262 130 268 185 Z" fill="#c8b890"/>
+          <path d="M232 185 Q238 135 248 120 Q258 135 264 185 Z" fill="#d8c8a0"/>
+          <!-- Inner robe darker -->
+          <rect x="240" y="115" width="16" height="70" rx="2" fill="#a89870"/>
+          <!-- Belt -->
+          <rect x="232" y="148" width="32" height="6" rx="2" fill="#6a5a38"/>
+          <!-- Arms: one raised in Force gesture, one holding SSD bag -->
+          <line x1="228" y1="135" x2="208" y2="118" stroke="#c8b890" stroke-width="7" stroke-linecap="round"/>
+          <!-- Force-pushing the Jawa away gesture -->
+          <ellipse cx="205" cy="115" rx="8" ry="6" fill="#c8b890"/>
+          <line x1="268" y1="135" x2="290" y2="148" stroke="#d8c8a0" stroke-width="7" stroke-linecap="round"/>
+          <!-- Bag with JCC logo -->
+          <rect x="286" y="142" width="22" height="26" rx="3" fill="#2a1a0a" stroke="#ff9500" stroke-width="1"/>
+          <text x="297" y="158" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff9500">JCC</text>
+          <!-- Neck -->
+          <rect x="243" y="103" width="10" height="14" rx="3" fill="#d4a878"/>
+          <!-- Head -->
+          <ellipse cx="248" cy="94" rx="17" ry="19" fill="#d4a878"/>
+          <!-- Beard -->
+          <path d="M235 104 Q248 116 261 104 Q255 112 248 115 Q241 112 235 104 Z" fill="#b8a080"/>
+          <!-- Hair -->
+          <path d="M231 88 Q248 76 265 88 Q262 80 248 78 Q234 80 231 88 Z" fill="#b8a080"/>
+          <!-- Eyes - serene / resigned to fate -->
+          <ellipse cx="241" cy="92" rx="3.5" ry="3" fill="white"/>
+          <ellipse cx="255" cy="92" rx="3.5" ry="3" fill="white"/>
+          <circle cx="242" cy="92.5" r="2" fill="#3a2510"/>
+          <circle cx="256" cy="92.5" r="2" fill="#3a2510"/>
+          <circle cx="242.5" cy="92.5" r="1" fill="#111"/>
+          <circle cx="256.5" cy="92.5" r="1" fill="#111"/>
+          <!-- Knowing sad smile -->
+          <path d="M241 103 Q248 107 255 103" fill="none" stroke="#a07850" stroke-width="1.5" stroke-linecap="round"/>
+
+          <!-- ─ JAWA (right, very smug) ─ -->
+          <path d="M308 185 Q315 138 325 128 Q335 138 342 185 Z" fill="#1f1308"/>
+          <ellipse cx="325" cy="128" rx="15" ry="13" fill="#2a1a0a"/>
+          <!-- Extra-bright eyes = smug jawa -->
+          <circle cx="319" cy="127" r="4" fill="#ffcc00" opacity="1"/>
+          <circle cx="331" cy="127" r="4" fill="#ffcc00" opacity="1"/>
+          <circle cx="319" cy="127" r="2" fill="#fff" opacity="0.6"/>
+          <circle cx="331" cy="127" r="2" fill="#fff" opacity="0.6"/>
+          <!-- Jawa rubbing hands -->
+          <line x1="308" y1="155" x2="298" y2="162" stroke="#2a1a0a" stroke-width="7" stroke-linecap="round"/>
+          <line x1="342" y1="155" x2="352" y2="162" stroke="#2a1a0a" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="296" cy="164" rx="7" ry="5" fill="#2a1a0a"/>
+          <ellipse cx="354" cy="164" rx="7" ry="5" fill="#2a1a0a"/>
+          <!-- Credit chips raining down near jawa -->
+          <rect x="355" y="145" width="8" height="5" rx="1" fill="#ffcc00" opacity="0.7" transform="rotate(15 359 147)"/>
+          <rect x="365" y="158" width="8" height="5" rx="1" fill="#ffcc00" opacity="0.6" transform="rotate(-10 369 160)"/>
+          <rect x="348" y="165" width="8" height="5" rx="1" fill="#ffcc00" opacity="0.8" transform="rotate(5 352 167)"/>
+
+          <text x="250" y="196" text-anchor="middle" font-family="monospace" font-size="9" fill="#ff9500" opacity="0.5">SCENE: JUNDLAND WASTES · "THESE ARE NOT THE DROIDS, JUST THE LAPTOP"</text>
+        </svg>
+        <div class="testi-photo-label">SCENE REF #0017-K</div>
+      </div>
+      <div class="testi-body">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">
+          I tried to use a Jedi mind trick. It didn't work. They just tilted their heads and one of them 
+          took my lightsaber "as a deposit." The Hyperdrive SSD is genuinely fast, I'll grant them that much. 
+          I have lived through the Clone Wars, the fall of the Republic, and nineteen years in desert exile. 
+          The JCC return policy is still the most hostile bureaucracy I have ever encountered.
+        </div>
+        <div class="testi-duress">
+          📋 JCC VERIFICATION NOTE: Master Kenobi's mind trick attempt is rated 1/10. 
+          Our staff are Force-resistant due to years of operating under extreme moral ambiguity. 
+          Lightsaber retrieved upon full review submission. Mostly uncharged.
+        </div>
+        <div class="testi-author">
+          <div class="testi-avatar">🧙</div>
+          <div>
+            <div class="testi-name">Obi-Wan Kenobi</div>
+            <div class="testi-meta">Jedi Master (Retired) · Jundland Wastes, Tatooine · Walk-In Customer</div>
+          </div>
+          <div class="testi-verified">✓ VERIFIED</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TESTIMONIAL 4: Darth Vader ── -->
+    <div class="testi-card">
+      <div class="testi-photo-strip">
+        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bg4" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stop-color="#0a0505"/>
+              <stop offset="100%" stop-color="#050303"/>
+            </radialGradient>
+            <radialGradient id="redglow" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#cc0000" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#cc0000" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="500" height="200" fill="url(#bg4)"/>
+          <rect width="500" height="200" fill="url(#redglow)"/>
+
+          <!-- Imperial floor tiles -->
+          <line x1="0" y1="170" x2="500" y2="170" stroke="#1a0505" stroke-width="1"/>
+          <line x1="0" y1="185" x2="500" y2="185" stroke="#1a0505" stroke-width="1"/>
+          <line x1="100" y1="160" x2="100" y2="200" stroke="#1a0505" stroke-width="1"/>
+          <line x1="200" y1="160" x2="200" y2="200" stroke="#1a0505" stroke-width="1"/>
+          <line x1="300" y1="160" x2="300" y2="200" stroke="#1a0505" stroke-width="1"/>
+          <line x1="400" y1="160" x2="400" y2="200" stroke="#1a0505" stroke-width="1"/>
+
+          <!-- ─ DARTH VADER ─ -->
+          <!-- Cape -->
+          <path d="M185 170 Q200 100 230 80 Q260 100 275 170 Z" fill="#0a0a0a"/>
+          <path d="M190 170 Q205 105 230 85 Q255 105 270 170 Z" fill="#141414"/>
+          <!-- Chest armor -->
+          <rect x="208" y="112" width="44" height="55" rx="3" fill="#1a1a1a" stroke="#0a0a0a" stroke-width="1"/>
+          <!-- Chest panel with red/green lights -->
+          <rect x="214" y="120" width="32" height="20" rx="1" fill="#0d0d0d" stroke="#333" stroke-width="0.5"/>
+          <circle cx="219" cy="126" r="2.5" fill="#cc0000" opacity="0.9"/>
+          <circle cx="219" cy="133" r="2.5" fill="#cc0000" opacity="0.7"/>
+          <circle cx="226" cy="126" r="2.5" fill="#00cc44" opacity="0.8"/>
+          <circle cx="226" cy="133" r="2.5" fill="#00cc44" opacity="0.6"/>
+          <rect x="232" y="123" width="12" height="3" rx="1" fill="#333"/>
+          <rect x="232" y="128" width="12" height="3" rx="1" fill="#333"/>
+          <rect x="232" y="133" width="8" height="3" rx="1" fill="#333"/>
+          <!-- Shoulder armor -->
+          <ellipse cx="208" cy="115" rx="14" ry="8" fill="#1a1a1a"/>
+          <ellipse cx="252" cy="115" rx="14" ry="8" fill="#1a1a1a"/>
+          <!-- Arms -->
+          <line x1="208" y1="120" x2="188" y2="148" stroke="#1a1a1a" stroke-width="10" stroke-linecap="round"/>
+          <!-- Force-lifting Jawa gesture -->
+          <line x1="252" y1="120" x2="275" y2="140" stroke="#1a1a1a" stroke-width="10" stroke-linecap="round"/>
+          <!-- Gaming rig box (large) being held -->
+          <rect x="274" y="132" width="55" height="42" rx="2" fill="#0d0a05" stroke="#cc0000" stroke-width="1.5"/>
+          <rect x="278" y="136" width="47" height="30" fill="#0a0a0a"/>
+          <!-- RGB glow on gaming rig -->
+          <rect x="279" y="137" width="45" height="28" fill="#cc0000" opacity="0.04"/>
+          <line x1="279" y1="137" x2="324" y2="137" stroke="#cc0000" stroke-width="1" opacity="0.3"/>
+          <line x1="279" y1="143" x2="324" y2="143" stroke="#0044cc" stroke-width="1" opacity="0.2"/>
+          <text x="301" y="155" text-anchor="middle" font-family="monospace" font-size="7" fill="#cc0000" opacity="0.6">JCC</text>
+          <!-- Helmet -->
+          <!-- Dome -->
+          <ellipse cx="230" cy="72" rx="26" ry="24" fill="#1a1a1a"/>
+          <!-- Face mask -->
+          <path d="M210 75 Q215 100 230 104 Q245 100 250 75 Q245 68 230 66 Q215 68 210 75 Z" fill="#0d0d0d"/>
+          <!-- Breathing grill -->
+          <rect x="222" y="90" width="16" height="12" rx="2" fill="#1a1a1a" stroke="#333" stroke-width="0.5"/>
+          <line x1="222" y1="93" x2="238" y2="93" stroke="#333" stroke-width="0.8"/>
+          <line x1="222" y1="96" x2="238" y2="96" stroke="#333" stroke-width="0.8"/>
+          <line x1="222" y1="99" x2="238" y2="99" stroke="#333" stroke-width="0.8"/>
+          <!-- Eye lenses - slightly tilted (frustrated) -->
+          <ellipse cx="222" cy="79" rx="6" ry="4" fill="#111" stroke="#333" stroke-width="0.5"/>
+          <ellipse cx="238" cy="79" rx="6" ry="4" fill="#111" stroke="#333" stroke-width="0.5"/>
+          <ellipse cx="222" cy="79" rx="3" ry="2" fill="#1a1a1a"/>
+          <ellipse cx="238" cy="79" rx="3" ry="2" fill="#1a1a1a"/>
+
+          <!-- ─ JAWA being force-lifted ─ -->
+          <path d="M155 135 Q162 102 170 96 Q178 102 185 135 Z" fill="#1f1308" transform="rotate(-15 170 120)"/>
+          <ellipse cx="170" cy="96" rx="13" ry="11" fill="#2a1a0a" transform="rotate(-15 170 96)"/>
+          <!-- Eyes spinning/dizzy -->
+          <circle cx="165" cy="94" r="3.5" fill="#ff9500" opacity="0.8" transform="rotate(-15 165 94)"/>
+          <circle cx="175" cy="94" r="3.5" fill="#ff9500" opacity="0.8" transform="rotate(-15 175 94)"/>
+          <!-- Dizzy stars around jawa -->
+          <text x="143" y="88" font-size="10" fill="#ffcc00" opacity="0.7">★</text>
+          <text x="185" y="82" font-size="8" fill="#ffcc00" opacity="0.6">★</text>
+          <text x="155" y="76" font-size="6" fill="#ffcc00" opacity="0.5">★</text>
+          <!-- Credits falling from jawa -->
+          <rect x="148" y="108" width="7" height="4" rx="1" fill="#ffcc00" opacity="0.7"/>
+          <rect x="158" y="118" width="7" height="4" rx="1" fill="#ffcc00" opacity="0.6"/>
+
+          <!-- Red lightsaber glow ambient -->
+          <ellipse cx="160" cy="150" rx="80" ry="15" fill="#cc0000" opacity="0.04"/>
+
+          <text x="250" y="196" text-anchor="middle" font-family="monospace" font-size="9" fill="#cc3300" opacity="0.5">SCENE: DEATH STAR CORRIDOR · "BATTLE STATION GAMING RIG ACQUISITION"</text>
+        </svg>
+        <div class="testi-photo-label">SCENE REF #6660-D</div>
+      </div>
+      <div class="testi-body">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">
+          I find their lack of warranty… disturbing. Nevertheless, the Battle Station Gaming Rig performs 
+          adequately. I attempted to negotiate a reduced price. The Jawa force-quoted me full retail. 
+          I Force-lifted the Jawa. The other Jawas produced additional invoices. I paid full price. 
+          The RGB lighting does match my aesthetic. I will not be leaving a second review.
+        </div>
+        <div class="testi-duress">
+          📋 JCC VERIFICATION NOTE: Lord Vader is one of our most valued repeat customers. 
+          His initial "negotiation" technique resulted in a brief interruption of service 
+          and one (1) temporarily airborne staff member. Standard JCC pricing was maintained. 
+          The Force is strong, but so is our markup.
+        </div>
+        <div class="testi-author">
+          <div class="testi-avatar">🦾</div>
+          <div>
+            <div class="testi-name">D. Vader</div>
+            <div class="testi-meta">Sith Lord · Death Star (various) · Corporate Account #EMPIRE-001</div>
+          </div>
+          <div class="testi-verified">✓ VERIFIED</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TESTIMONIAL 5: Yoda (full width) ── -->
+    <div class="testi-card">
+      <div class="testi-photo-strip">
+        <svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bg5" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stop-color="#051005"/>
+              <stop offset="100%" stop-color="#030805"/>
+            </radialGradient>
+            <radialGradient id="greenglow" cx="30%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#006600" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#006600" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="900" height="200" fill="url(#bg5)"/>
+          <rect width="900" height="200" fill="url(#greenglow)"/>
+          <!-- Dagobah swamp bg -->
+          <ellipse cx="450" cy="200" rx="500" ry="40" fill="#051005" opacity="0.8"/>
+          <!-- Swamp trees silhouette -->
+          <rect x="20" y="60" width="8" height="140" fill="#0a1a0a" opacity="0.5"/>
+          <ellipse cx="24" cy="60" rx="25" ry="20" fill="#0a1a0a" opacity="0.4"/>
+          <rect x="55" y="80" width="6" height="120" fill="#0a1a0a" opacity="0.4"/>
+          <ellipse cx="58" cy="80" rx="20" ry="15" fill="#0a1a0a" opacity="0.35"/>
+          <rect x="820" y="55" width="8" height="145" fill="#0a1a0a" opacity="0.5"/>
+          <ellipse cx="824" cy="55" rx="25" ry="20" fill="#0a1a0a" opacity="0.4"/>
+          <rect x="860" y="75" width="6" height="125" fill="#0a1a0a" opacity="0.4"/>
+          <!-- Fireflies/wisps -->
+          <circle cx="120" cy="90" r="1.5" fill="#88ff88" opacity="0.4"/>
+          <circle cx="200" cy="70" r="1" fill="#88ff88" opacity="0.3"/>
+          <circle cx="700" cy="85" r="1.5" fill="#88ff88" opacity="0.4"/>
+          <circle cx="780" cy="65" r="1" fill="#88ff88" opacity="0.3"/>
+          <!-- Swamp water -->
+          <ellipse cx="200" cy="188" rx="120" ry="12" fill="#052a05" opacity="0.6"/>
+          <ellipse cx="680" cy="190" rx="140" ry="10" fill="#052a05" opacity="0.5"/>
+
+          <!-- ─ MULTIPLE JAWAS (5) with various equipment ─ -->
+          <!-- Jawa 1 (far left, with router) -->
+          <path d="M148 185 Q155 148 162 140 Q169 148 176 185 Z" fill="#1f1308"/>
+          <ellipse cx="162" cy="140" rx="12" ry="11" fill="#2a1a0a"/>
+          <circle cx="157" cy="139" r="3" fill="#ff9500" opacity="0.9"/>
+          <circle cx="167" cy="139" r="3" fill="#ff9500" opacity="0.9"/>
+          <circle cx="157" cy="139" r="1.5" fill="#ffcc00"/>
+          <circle cx="167" cy="139" r="1.5" fill="#ffcc00"/>
+          <line x1="174" y1="158" x2="190" y2="155" stroke="#2a1a0a" stroke-width="6" stroke-linecap="round"/>
+          <rect x="188" y="149" width="20" height="14" rx="2" fill="#0d0a05" stroke="#ff9500" stroke-width="1"/>
+          <text x="198" y="159" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff9500">📡</text>
+
+          <!-- Jawa 2 (with SSD box) -->
+          <path d="M218 185 Q225 148 233 140 Q241 148 248 185 Z" fill="#1f1308"/>
+          <ellipse cx="233" cy="140" rx="12" ry="11" fill="#2a1a0a"/>
+          <circle cx="228" cy="139" r="3" fill="#ff9500" opacity="0.9"/>
+          <circle cx="238" cy="139" r="3" fill="#ff9500" opacity="0.9"/>
+          <circle cx="228" cy="139" r="1.5" fill="#ffcc00"/>
+          <circle cx="238" cy="139" r="1.5" fill="#ffcc00"/>
+          <line x1="218" y1="158" x2="200" y2="165" stroke="#2a1a0a" stroke-width="6" stroke-linecap="round"/>
+          <rect x="186" y="160" width="18" height="13" rx="1" fill="#0d0a05" stroke="#ff9500" stroke-width="1"/>
+
+          <!-- Jawa 3 (center, holding laptop open in presentation) -->
+          <path d="M298 185 Q306 138 315 128 Q324 138 332 185 Z" fill="#1f1308"/>
+          <ellipse cx="315" cy="128" rx="14" ry="13" fill="#2a1a0a"/>
+          <circle cx="309" cy="127" r="4" fill="#ffcc00" opacity="1"/>
+          <circle cx="321" cy="127" r="4" fill="#ffcc00" opacity="1"/>
+          <circle cx="309" cy="127" r="2" fill="#fff" opacity="0.7"/>
+          <circle cx="321" cy="127" r="2" fill="#fff" opacity="0.7"/>
+          <!-- Arms both up, holding open laptop display style -->
+          <line x1="298" y1="155" x2="272" y2="148" stroke="#2a1a0a" stroke-width="7" stroke-linecap="round"/>
+          <line x1="332" y1="155" x2="358" y2="148" stroke="#2a1a0a" stroke-width="7" stroke-linecap="round"/>
+          <!-- Open laptop held like a tray -->
+          <rect x="268" y="140" width="94" height="58" rx="2" fill="#0d0a05" stroke="#ff9500" stroke-width="1.5"/>
+          <rect x="271" y="143" width="88" height="40" fill="#111"/>
+          <rect x="272" y="144" width="86" height="38" fill="#ff9500" opacity="0.07"/>
+          <!-- Screen shows "UTINI!" -->
+          <text x="315" y="166" text-anchor="middle" font-family="monospace" font-size="11" fill="#ff9500" opacity="0.8">UTINI!</text>
+          <text x="315" y="177" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffcc00" opacity="0.5">www.jcc.tat</text>
+          <!-- Laptop base -->
+          <rect x="268" y="198" width="94" height="5" rx="1" fill="#1a1208" stroke="#4a3a1a" stroke-width="1"/>
+
+          <!-- Jawa 4 (right, clipboard/invoice) -->
+          <path d="M388 185 Q395 148 403 140 Q411 148 418 185 Z" fill="#1f1308"/>
+          <ellipse cx="403" cy="140" rx="12" ry="11" fill="#2a1a0a"/>
+          <circle cx="397" cy="139" r="3" fill="#ff9500" opacity="0.9"/>
+          <circle cx="409" cy="139" r="3" fill="#ff9500" opacity="0.9"/>
+          <circle cx="397" cy="139" r="1.5" fill="#ffcc00"/>
+          <circle cx="409" cy="139" r="1.5" fill="#ffcc00"/>
+          <line x1="388" y1="158" x2="372" y2="155" stroke="#2a1a0a" stroke-width="6" stroke-linecap="round"/>
+          <!-- Clipboard -->
+          <rect x="358" y="148" width="18" height="24" rx="1" fill="#fffde8" stroke="#aaa" stroke-width="0.5"/>
+          <rect x="364" y="145" width="8" height="5" rx="1" fill="#888"/>
+          <line x1="360" y1="155" x2="374" y2="155" stroke="#aaa" stroke-width="0.8"/>
+          <line x1="360" y1="158" x2="374" y2="158" stroke="#aaa" stroke-width="0.8"/>
+          <line x1="360" y1="161" x2="370" y2="161" stroke="#aaa" stroke-width="0.8"/>
+
+          <!-- Jawa 5 (far right, collecting payment) -->
+          <path d="M448 185 Q455 148 463 140 Q471 148 478 185 Z" fill="#1f1308"/>
+          <ellipse cx="463" cy="140" rx="12" ry="11" fill="#2a1a0a"/>
+          <circle cx="457" cy="139" r="3" fill="#ff9500" opacity="0.9"/>
+          <circle cx="469" cy="139" r="3" fill="#ff9500" opacity="0.9"/>
+          <circle cx="457" cy="139" r="1.5" fill="#ffcc00"/>
+          <circle cx="469" cy="139" r="1.5" fill="#ffcc00"/>
+          <line x1="478" y1="158" x2="494" y2="160" stroke="#2a1a0a" stroke-width="6" stroke-linecap="round"/>
+          <!-- Credit bag -->
+          <ellipse cx="500" cy="162" rx="10" ry="8" fill="#2a1a0a" stroke="#ff9500" stroke-width="1"/>
+          <text x="500" y="165" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffcc00">cr</text>
+
+          <!-- ─ YODA (far right area) ─ -->
+          <!-- Yoda is SHORT - positioned accordingly -->
+          <ellipse cx="680" cy="188" rx="22" ry="8" fill="#051005" opacity="0.5"/>
+          <!-- Robe/robes -->
+          <path d="M664 185 Q668 158 680 150 Q692 158 696 185 Z" fill="#5a5030"/>
+          <path d="M667 185 Q671 160 680 152 Q689 160 693 185 Z" fill="#6a6038"/>
+          <!-- Belt/sash -->
+          <rect x="668" y="168" width="24" height="5" rx="2" fill="#3a3020"/>
+          <!-- Gimer stick (walking stick) -->
+          <line x1="655" y1="185" x2="668" y2="152" stroke="#5a3a1a" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="654" cy="187" rx="5" ry="3" fill="#3a2a0a"/>
+          <!-- Arms - one on stick, one pointing firmly at laptop -->
+          <line x1="664" y1="162" x2="652" y2="168" stroke="#5a5030" stroke-width="5" stroke-linecap="round"/>
+          <line x1="696" y1="162" x2="710" y2="155" stroke="#6a6038" stroke-width="5" stroke-linecap="round"/>
+          <!-- Pointing finger toward laptop -->
+          <line x1="710" y1="155" x2="724" y2="150" stroke="#88a060" stroke-width="3" stroke-linecap="round"/>
+          <!-- Yoda head - large ears! -->
+          <!-- Neck -->
+          <rect x="675" y="140" width="10" height="12" rx="3" fill="#6a8a40"/>
+          <!-- Head -->
+          <ellipse cx="680" cy="130" rx="18" ry="16" fill="#7a9a50"/>
+          <!-- BIG EARS -->
+          <ellipse cx="656" cy="128" rx="14" ry="7" fill="#6a8a40" transform="rotate(-20 656 128)"/>
+          <ellipse cx="704" cy="128" rx="14" ry="7" fill="#6a8a40" transform="rotate(20 704 128)"/>
+          <!-- Inner ears -->
+          <ellipse cx="657" cy="128" rx="9" ry="4" fill="#8aaa60" opacity="0.5" transform="rotate(-20 657 128)"/>
+          <ellipse cx="703" cy="128" rx="9" ry="4" fill="#8aaa60" opacity="0.5" transform="rotate(20 703 128)"/>
+          <!-- Eyes - half-closed wise/suspicious -->
+          <ellipse cx="674" cy="128" rx="4" ry="3.5" fill="#c8d8a0"/>
+          <ellipse cx="686" cy="128" rx="4" ry="3.5" fill="#c8d8a0"/>
+          <ellipse cx="674" cy="128.5" rx="2.5" ry="2" fill="#2a4a18"/>
+          <ellipse cx="686" cy="128.5" rx="2.5" ry="2" fill="#2a4a18"/>
+          <circle cx="674.5" cy="128.5" r="1.2" fill="#111"/>
+          <circle cx="686.5" cy="128.5" r="1.2" fill="#111"/>
+          <!-- Eyelids half-closed (weary wisdom) -->
+          <path d="M670 126 Q674 124.5 678 126" fill="#7a9a50"/>
+          <path d="M682 126 Q686 124.5 690 126" fill="#7a9a50"/>
+          <!-- Wrinkles -->
+          <path d="M663 122 Q668 120 674 122" fill="none" stroke="#5a7a38" stroke-width="0.8"/>
+          <path d="M686 122 Q692 120 697 122" fill="none" stroke="#5a7a38" stroke-width="0.8"/>
+          <!-- Mouth - very small resigned smile -->
+          <path d="M674 138 Q680 141 686 138" fill="none" stroke="#4a6a28" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Wisps of Force energy around Yoda (he's trying to resist) -->
+          <circle cx="640" cy="118" r="3" fill="#88ffaa" opacity="0.12"/>
+          <circle cx="720" cy="112" r="4" fill="#88ffaa" opacity="0.1"/>
+          <circle cx="635" cy="130" r="2" fill="#88ffaa" opacity="0.08"/>
+
+          <!-- Speech bubble from Yoda area -->
+          <rect x="720" y="108" width="155" height="50" rx="6" fill="#0a1a0a" stroke="#6a8a40" stroke-width="1"/>
+          <path d="M724 158 L716 165 L732 158 Z" fill="#0a1a0a" stroke="#6a8a40" stroke-width="1"/>
+          <text x="728" y="125" font-family="monospace" font-size="8.5" fill="#8aaa60">"Returned it, I tried.</text>
+          <text x="728" y="137" font-family="monospace" font-size="8.5" fill="#8aaa60"> Void the warranty was.</text>
+          <text x="728" y="149" font-family="monospace" font-size="8.5" fill="#8aaa60"> Five stars, give I must."</text>
+
+          <text x="450" y="196" text-anchor="middle" font-family="monospace" font-size="9" fill="#ff9500" opacity="0.5">SCENE: DAGOBAH OUTPOST · "MOS EISLEY DELIVERY RADIUS NOW INCLUDES SWAMP PLANETS"</text>
+        </svg>
+        <div class="testi-photo-label">SCENE REF #0900-Y</div>
+      </div>
+      <div class="testi-body" style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;">
+        <div>
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-quote">
+            Purchased the Moisture Farm Starter Pack, I did. Five Jawas arrive they did — uninvited. 
+            Stay for three days, they did. Eat all my ration packs, they did. Strong with the upsell, 
+            this one is. Complain, I cannot. Powerful are those glowing eyes. 
+            Fine, the laptop is. Sleep with one eye open, I do now.
+          </div>
+        </div>
+        <div>
+          <div class="testi-duress">
+            📋 JCC VERIFICATION NOTE: Grand Master Yoda's initial order was for 1 unit. 
+            Final invoice: 4 units, 3 extended warranties, 1 "Dagobah Climate Protection Plan," 
+            and a monthly Jawa newsletter subscription. He has not cancelled the newsletter. 
+            We consider this relationship ongoing.
+          </div>
+          <div class="testi-author" style="margin-top:1rem">
+            <div class="testi-avatar">🟢</div>
+            <div>
+              <div class="testi-name">Yoda</div>
+              <div class="testi-meta">Jedi Grand Master (900 yrs) · Dagobah · Mail Order Customer</div>
+            </div>
+            <div class="testi-verified">✓ VERIFIED</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end testi-grid -->
+
+  <!-- CTA BOTTOM BANNER -->
+  <div class="testi-bottom-banner">
+    <div>
+      <div class="testi-cta-text">Ready to join our galaxy of satisfied customers?</div>
+      <div class="testi-cta-sub">All purchases come with our standard Voluntary Happiness Guarantee™. Terms apply. Happiness not guaranteed.</div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn-primary" onclick="navigate('catalog')">Shop Now</button>
+      <button class="btn-secondary" onclick="navigate('contact')">Contact Us</button>
+    </div>
+  </div>
+
+</div><!-- end testimonials -->
+
+
+
+<div class="wf-label">WIREFRAME v1.0 · JCC · Angular + Bootstrap</div>
+
+<script>
+  // Category labels matching the sidebar
+  const categoryLabels = {
+    'all':          'All Products',
+    'laptops':      'Laptops',
+    'desktops':     'Desktops',
+    'workstations': 'Workstations',
+    'parts':        'Parts & Components',
+    'bundles':      'Bundles',
+    'clearance':    'Clearance / Damaged'
+  };
+
+  function navigate(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+    document.getElementById('page-' + page).classList.add('active');
+
+    const navEl = document.getElementById('nav-' + page);
+    if (navEl) navEl.classList.add('active');
+
+    window.scrollTo(0, 0);
+  }
+
+  function navigateCatalog(category) {
+    // Navigate to catalog page
+    navigate('catalog');
+
+    // Highlight the matching sidebar category
+    const cats = document.querySelectorAll('.sidebar-cat');
+    cats.forEach(c => c.classList.remove('active'));
+    cats.forEach(c => {
+      const label = categoryLabels[category] || 'All Products';
+      if (c.textContent.trim().startsWith(label)) {
+        c.classList.add('active');
+      }
+    });
+
+    // Highlight the matching dropdown item
+    document.querySelectorAll('.dropdown-item').forEach(item => {
+      item.classList.remove('active');
+      const label = categoryLabels[category] || 'All Products';
+      if (item.querySelector('.dropdown-item-text') &&
+          item.querySelector('.dropdown-item-text').textContent.trim().startsWith(label)) {
+        item.classList.add('active');
+      }
+    });
+
+    // Update result count label to reflect selected category
+    const countEl = document.querySelector('.result-count');
+    if (countEl) {
+      if (category === 'all') {
+        countEl.textContent = '// 47 units found · 12 filtered · showing 1–9';
+      } else {
+        const label = categoryLabels[category];
+        const counts = { laptops:14, desktops:11, workstations:6, parts:9, bundles:4, clearance:3 };
+        const n = counts[category] || 0;
+        countEl.textContent = `// ${n} units in "${label}" · showing 1–${Math.min(n, 9)}`;
+      }
+    }
+
+    // Close dropdown
+    document.getElementById('nav-catalog-wrap').classList.remove('open');
+  }
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', function(e) {
+    const wrap = document.getElementById('nav-catalog-wrap');
+    if (wrap && !wrap.contains(e.target)) {
+      wrap.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="boxFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#2a2010"/>
+      <stop offset="100%" stop-color="#1a1208"/>
+    </linearGradient>
+    <linearGradient id="boxSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#1a1208"/>
+      <stop offset="100%" stop-color="#0d0a05"/>
+    </linearGradient>
+    <linearGradient id="boxInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#221a0a"/>
+      <stop offset="100%" stop-color="#0d0a05"/>
+    </linearGradient>
+    <linearGradient id="flapLeft" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#1a1208"/>
+      <stop offset="100%" stop-color="#2a2010"/>
+    </linearGradient>
+    <linearGradient id="flapRight" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#1a1208"/>
+      <stop offset="100%" stop-color="#221a0a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ── BOX BODY ── -->
+  <!-- Box right side face -->
+  <polygon points="82,52  94,44  94,100  82,108" fill="url(#boxSide)" stroke="#4a3a1a" stroke-width="0.8"/>
+  <!-- Box front face -->
+  <polygon points="26,52  82,52  82,108  26,108" fill="url(#boxFront)" stroke="#4a3a1a" stroke-width="1"/>
+  <!-- Front highlight -->
+  <line x1="26" y1="52" x2="82" y2="52" stroke="#c8a96e" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- JCC tape stripe across front -->
+  <rect x="26" y="72" width="56" height="7" fill="#ff9500" opacity="0.18"/>
+  <line x1="26" y1="75.5" x2="82" y2="75.5" stroke="#ff9500" stroke-width="0.6" opacity="0.4"/>
+
+  <!-- JCC label on front -->
+  <rect x="34" y="82" width="36" height="18" rx="1" fill="#0d0a05" stroke="#4a3a1a" stroke-width="0.7"/>
+  <line x1="37" y1="88" x2="67" y2="88" stroke="#ff9500" stroke-width="0.8" opacity="0.5"/>
+  <line x1="37" y1="92" x2="62" y2="92" stroke="#ff9500" stroke-width="0.7" opacity="0.3"/>
+  <line x1="37" y1="96" x2="64" y2="96" stroke="#ff9500" stroke-width="0.7" opacity="0.25"/>
+
+  <!-- ── OPEN FLAPS ── -->
+  <!-- Left flap (open, folded outward) -->
+  <polygon points="26,52  54,52  44,30  16,30" fill="url(#flapLeft)" stroke="#4a3a1a" stroke-width="0.8"/>
+  <line x1="26" y1="52" x2="16" y2="30" stroke="#c8a96e" stroke-width="0.4" opacity="0.15"/>
+  <!-- Right flap (open, folded outward) -->
+  <polygon points="54,52  82,52  94,30  66,30" fill="url(#flapRight)" stroke="#4a3a1a" stroke-width="0.8"/>
+
+  <!-- ── BOX TOP (inner visible) ── -->
+  <polygon points="26,52  82,52  94,44  38,44" fill="url(#boxInner)" stroke="#4a3a1a" stroke-width="0.8"/>
+
+  <!-- ── CONTENTS peeking out ── -->
+  <!-- Laptop corner poking up from box -->
+  <rect x="36" y="34" width="32" height="22" rx="2" fill="#1a1208" stroke="#4a3a1a" stroke-width="1"/>
+  <rect x="39" y="37" width="26" height="14" rx="1" fill="#070503"/>
+  <rect x="39" y="37" width="26" height="14" rx="1" fill="#ff9500" opacity="0.07"/>
+  <line x1="42" y1="42" x2="62" y2="42" stroke="#ff9500" stroke-width="0.8" opacity="0.4"/>
+  <line x1="42" y1="46" x2="58" y2="46" stroke="#ff9500" stroke-width="0.7" opacity="0.25"/>
+  <!-- Keyboard base of peaking laptop -->
+  <rect x="36" y="56" width="32" height="6" rx="1" fill="#221a0a" stroke="#4a3a1a" stroke-width="0.7"/>
+
+  <!-- Mouse poking up right side -->
+  <ellipse cx="80" cy="42" rx="9" ry="12" fill="#1a1208" stroke="#4a3a1a" stroke-width="0.8"/>
+  <ellipse cx="80" cy="38" rx="4.5" ry="5" fill="#221a0a"/>
+  <line x1="80" y1="33" x2="80" y2="30" stroke="#4a3a1a" stroke-width="1" stroke-linecap="round"/>
+
+  <!-- Shadow -->
+  <ellipse cx="60" cy="112" rx="42" ry="4" fill="#070503" opacity="0.5"/>
+</svg>

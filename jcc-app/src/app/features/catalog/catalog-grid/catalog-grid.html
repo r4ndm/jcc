@@ -1,0 +1,24 @@
+<main class="catalog-main">
+
+  <div class="catalog-toolbar">
+    <div class="result-count">// {{ products().length }} units found · showing 1–{{ products().length }} of {{ totalCount() }}</div>
+    <select class="sort-select" [value]="sortBy()" (change)="onSortChange($event)">
+      <option value="discount">Sort: Most Suspicious Discount</option>
+      <option value="price-asc">Price: Low → High</option>
+      <option value="price-desc">Price: High → Low</option>
+      <option value="rating">Best (Self-Rated)</option>
+    </select>
+  </div>
+
+  <div class="catalog-grid">
+    @for (product of products(); track product.id) {
+      <app-product-card
+        [product]="product"
+        (addToCartClick)="addToCart.emit($event)"
+      />
+    } @empty {
+      <div class="catalog-empty">// No units match current filters. Try widening your search parameters.</div>
+    }
+  </div>
+
+</main>

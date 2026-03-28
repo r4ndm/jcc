@@ -1,0 +1,69 @@
+.catalog-sidebar {
+  background: var(--panel);
+  border-right: 1px solid var(--dim);
+  padding: 1.5rem;
+}
+
+.sidebar-section {
+  margin-bottom: 2rem;
+}
+
+.sidebar-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--accent);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--dim);
+}
+
+.sidebar-cat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 0;
+  cursor: pointer;
+  border-radius: 2px;
+  font-size: 0.85rem;
+  color: var(--text);
+  transition: color 0.2s;
+}
+
+.sidebar-cat:hover { color: var(--accent); }
+.sidebar-cat.active { color: var(--accent); font-weight: 700; }
+
+.cat-count {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--dim);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.filter-option:hover { color: var(--text); }
+
+.fake-checkbox {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--dim);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.fake-checkbox.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
